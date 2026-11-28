@@ -59,13 +59,7 @@ ol{list-style:none;padding:0;display:grid;gap:12px}
 <header class="head"><div class="bis">بسم الله الرحمن الرحيم</div><h1>وردك اليومي</h1><h2>شكوى أو اقتراح</h2>
 <p class="intro">اكتب شكواك أو اقتراحك وهتوصلنا مباشرة.</p></header>
 <div class="rule"></div>
-<form class="fm" id="f" autocomplete="off"><textarea id="t" maxlength="2000" placeholder="اكتب الشكوى" aria-label="اكتب الشكوى"></textarea><button type="submit" id="b">إرسال</button></form>
-<div class="cm" id="m"></div>
+<div class="cm er" style="font-size:16px;margin-top:30px">الفورم متوقف مؤقتاً</div>
 <a class="back" href="./">الرجوع للصفحة الرئيسية</a>
 </main>
-<script>
-(function(){var f=document.getElementById('f'),t=document.getElementById('t'),b=document.getElementById('b'),m=document.getElementById('m');
-f.addEventListener('submit',function(e){e.preventDefault();var v=t.value.trim();if(!v){m.className='cm er';m.textContent='اكتب الشكوى الأول.';return}
-b.disabled=true;m.className='cm';m.textContent='بيتبعت...';
-fetch('https://ntfy.sh/ydq-c-e28050c9b9fd4aad8d511c5fadc02677',{method:'POST',body:v,headers:{'Content-Type':'text/plain; charset=utf-8'}}).then(function(r){if(!r.ok)throw 0;t.value='';m.className='cm ok';m.textContent='وصلتنا شكواك. شكراً ليك.';b.disabled=false}).catch(function(){m.className='cm er';m.textContent='حصلت مشكلة في الإرسال. حاول تاني.';b.disabled=false})})})();
-</script></body></html>
+</body></html>
