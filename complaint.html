@@ -59,7 +59,14 @@ ol{list-style:none;padding:0;display:grid;gap:12px}
 <header class="head"><div class="bis">بسم الله الرحمن الرحيم</div><h1>وردك اليومي</h1><h2>شكوى أو اقتراح</h2>
 <p class="intro">اكتب شكواك أو اقتراحك وهتوصلنا مباشرة.</p></header>
 <div class="rule"></div>
-<div class="cm er" style="font-size:16px;margin-top:30px">الفورم متوقف مؤقتاً</div>
+<form class="fm" id="f" autocomplete="off"><textarea id="t" maxlength="2000" placeholder="اكتب الشكوى" aria-label="اكتب الشكوى"></textarea><button type="submit" id="b">إرسال</button></form>
+<div class="cm" id="m"></div>
 <a class="back" href="./">الرجوع للصفحة الرئيسية</a>
 </main>
-</body></html>
+<script>
+(function(){var f=document.getElementById('f'),t=document.getElementById('t'),b=document.getElementById('b'),m=document.getElementById('m');
+f.addEventListener('submit',function(e){e.preventDefault();var v=t.value.trim();if(!v){m.className='cm er';m.textContent='اكتب الشكوى الأول.';return}
+b.disabled=true;m.className='cm';m.textContent='بيتبعت...';
+var d=new URLSearchParams();d.append('entry.1788502641',v);
+fetch('https://docs.google.com/forms/d/e/1FAIpQLSdfUjsZfNX9kH4QvN6yU62iiGu8w5mtl_YzmwJmLhTdolSS7w/formResponse',{method:'POST',mode:'no-cors',body:d}).then(function(){t.value='';m.className='cm ok';m.textContent='وصلتنا شكواك. شكراً ليك.';b.disabled=false}).catch(function(){m.className='cm er';m.textContent='حصلت مشكلة في الإرسال. حاول تاني.';b.disabled=false})})})();
+</script></body></html>
