@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="ydq-v" content="7"><script>(function(){try{var m=document.querySelector('meta[name="ydq-v"]');if(!m||sessionStorage.getItem("ydqv4"))return;fetch(location.pathname+"?v="+Date.now(),{cache:"reload"}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="ydq-v" content="(\d+)"/);if(x&&x[1]!==m.content){sessionStorage.setItem("ydqv4","1");location.reload()}}).catch(function(){})}catch(e){}})()</script>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="ydq-v" content="8"><script>(function(){try{var m=document.querySelector('meta[name="ydq-v"]');if(!m||sessionStorage.getItem("ydqv4"))return;fetch(location.pathname+"?v="+Date.now(),{cache:"reload"}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="ydq-v" content="(\d+)"/);if(x&&x[1]!==m.content){sessionStorage.setItem("ydqv4","1");location.reload()}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ابدأ من الأول - وردك اليومي</title>
 <meta name="description" content="ورد قرآني قصير كل يوم، من أول البقرة. ابدأ من اليوم الأول واحفظ معنا يومًا بيوم.">
@@ -89,11 +89,16 @@ function vars(raw){var o=[],a=norm(raw),b=norm(raw.replace(/\u0648\u0670/g,'\u06
 o.push(a);if(b&&b!=a)o.push(b);
 [a,b].forEach(function(x){c=x.replace(/\u0621/g,'').replace(/\u0627{2,}/g,'\u0627');if(c&&o.indexOf(c)<0)o.push(c);c=x.replace(/\u0621/g,'\u0627').replace(/\u0627{2,}/g,'\u0627');if(c&&o.indexOf(c)<0)o.push(c)});
 return o}
-function likeS(a,b){if(!a||!b)return false;if(a==b)return true;var l=Math.max(a.length,b.length);return l>2&&1-lev(a,b)/l>=0.85}
+function sk(s){return s.replace(/[اويى]/g,'')}
+function stp(s){return s.length>4?s.replace(/^(ال|و|ف|بال|لل)/,''):s}
+function likeS(a,b){if(!a||!b)return false;if(a==b)return true;if(sk(a).length>=3&&sk(a)==sk(b))return true;var l=Math.max(a.length,b.length);return l>2&&1-lev(a,b)/l>=0.8}
 function lev(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++){d[i]=[i]}for(j=1;j<=n;j++)d[0][j]=j;
 for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[m][n]}
-function ph(s){return s.replace(/[صثش]/g,'س').replace(/[ذظ]/g,'ز').replace(/ض/g,'د').replace(/ط/g,'ت').replace(/[قغ]/g,'ك').replace(/[حخ]/g,'ه').replace(/[عء]/g,'ا').replace(/ه$/,'ا').replace(/ا+/g,'ا')}
-function like(a,b){if(!a||!b)return false;if(a==b)return true;var l=Math.max(a.length,b.length);if(l<=2)return false;
+function ph(s){return s.replace(/ف/g,'ب').replace(/[صثش]/g,'س').replace(/[ذظ]/g,'ز').replace(/ض/g,'د').replace(/ط/g,'ت').replace(/[قغ]/g,'ك').replace(/[حخ]/g,'ه').replace(/[عء]/g,'ا').replace(/ه$/,'ا').replace(/ا+/g,'ا')}
+function like(a,b){if(!a||!b)return false;if(a==b)return true;var l=Math.max(a.length,b.length);
+if(sk(a).length>=2&&sk(a)==sk(b))return true;if(stp(a)==stp(b)&&stp(a).length>=2)return true;
+if(l<=2)return stp(a)==stp(b)&&a.length>1&&b.length>1;
+if(l<=4&&lev(a,b)<=1&&(a[0]==b[0]||ph(a)[0]==ph(b)[0]))return true;
 var th=l<=3?0.66:l<=5?0.6:0.62;if(1-lev(a,b)/l>=th)return true;var pa=ph(a),pb=ph(b);if(pa==pb&&l>=3)return true;var l2=Math.max(pa.length,pb.length);return l2>2&&1-lev(pa,pb)/l2>=(l2<=3?0.7:l2<=5?0.67:0.66)}
 function prep(arr){var o=[],i;for(i=0;i<arr.length;i++){var w=norm(arr[i]);if(!w)continue;
 if(w=='الف'&&norm(arr[i+1]||'')=='لام'&&norm(arr[i+2]||'')=='ميم'){o.push('الم');i+=2;continue}o.push(w)}return o}
@@ -132,7 +137,8 @@ var last=ops.length-1;while(last>=0&&(ops[last].op=='ins'))last--;
 var endJ=0,t,o;
 for(t=0;t<=last;t++){o=ops[t];var w0=p0+o.j;
 if(o.op=='ok'||o.op=='m2'||o.op=='m3'||o.op=='sp'){for(j=o.j;j<o.nj;j++)if(s.st[p0+j]!=2)s.st[p0+j]=1;endJ=o.nj}
-else if(o.op=='sub'){s.st[w0]=2;endJ=o.nj}
+else if(o.op=='sub'){var pv=t>0?ops[t-1].op:'',nx=t<last?ops[t+1].op:'',tkn=toks[o.i];
+if(((pv=='ok'||pv=='m2'||pv=='sp'||pv=='m3')&&(nx=='ok'||nx=='m2'||nx=='sp'||nx=='m3')&&near(tkn,words[w0].n))){if(s.st[w0]!=2)s.st[w0]=1}else if(weak[tkn]){if(s.st[w0]==0)s.st[w0]=3}else s.st[w0]=2;endJ=o.nj}
 else if(o.op=='del'){if(commit&&s.st[w0]==0)s.st[w0]=2;endJ=commit?o.nj:o.j}}
 /* trailing deletions/subs after the last confirmed match are not judged yet */
 var lastOk=-1;for(t=0;t<=last;t++){o=ops[t];if(o.op=='ok'||o.op=='m2'||o.op=='m3'||o.op=='sp')lastOk=t}
@@ -140,8 +146,10 @@ if(commit&&lastOk>=0){for(t=lastOk+1;t<=last;t++){o=ops[t];if(o.op=='del'&&s.st[
 endJ=ops[lastOk].nj;for(t=lastOk+1;t<=last;t++){o=ops[t];if(o.op=='sub')endJ=o.nj}}
 /* heard-but-wrong at the tail: a real word that fits nothing near the next expected words goes red right away */
 var tail=[],q;for(t=ops.length-1;t>=0&&ops[t].op=='ins';t--)tail.unshift(ops[t]);
-if(lastOk>=0||last<0||ops.length){var gotRed=0;for(q=0;q<tail.length&&p0+endJ<n;q++){var tk=toks[tail[q].i];if(tk.length>=2&&sim(tk,p0+endJ)==0&&(p0+endJ+1>=n||sim(tk,p0+endJ+1)==0)&&(p0+endJ+2>=n||sim(tk,p0+endJ+2)==0)&&!(p0+endJ>0&&sim(tk,p0+endJ-1)>0)){s.st[p0+endJ]=2;(s.tl=s.tl||[]).push(p0+endJ);endJ++}else break}}
+if(lastOk>=0||last<0||ops.length){var gotRed=0;for(q=0;q<tail.length&&p0+endJ<n;q++){var tk=toks[tail[q].i];if(tk.length>=2&&weak[tk]&&sim(tk,p0+endJ)==0&&!near(tk,X(p0+endJ))&&sim(tk,p0+endJ+1)==0){s.st[p0+endJ]=3;endJ++;continue}
+if(tk.length>=2&&!near(tk,X(p0+endJ))&&sim(tk,p0+endJ)==0&&(p0+endJ+1>=n||sim(tk,p0+endJ+1)==0)&&(p0+endJ+2>=n||sim(tk,p0+endJ+2)==0)&&!(p0+endJ>0&&sim(tk,p0+endJ-1)>0)){s.st[p0+endJ]=2;(s.tl=s.tl||[]).push(p0+endJ);endJ++}else break}}
 s.i=p0+endJ;s.nz=0;return s}
+function near(w,x){if(!w||!x)return false;var l=Math.max(w.length,x.length);return 1-lev(w,x)/l>=0.34||1-lev(ph(w),ph(x))/Math.max(ph(w).length,ph(x).length,1)>=0.4||(w[0]==x[0]&&l<=5)}
 function reds(s){var c=0,t;for(t=0;t<s.st.length;t++)if(s.st[t]==2)c++;return c}
 function paint(s){var els=tx.querySelectorAll('.w'),ok=0,bad=0,unk=0,t;
 for(t=0;t<els.length;t++){var c='w';if(s.st[t]==1){c+=' ok';ok++}else if(s.st[t]==2){c+=' bad';bad++;if(t==s.i&&listening)c+=' cur'}else if(s.st[t]==3){c+=' unk';unk++}else if(t==s.i&&listening)c+=' cur';els[t].className=c}
@@ -152,7 +160,7 @@ function finish(bad,unk){if(listening)stop(true);ms.textContent=bad?'خلّصت 
 function render(day){var d=VERSES[day];words=[];var h='';
 d.verses.forEach(function(v){v.w.forEach(function(w){var nn=norm(w[1]);if(nn){h+='<span class="w">'+w[0]+'</span> ';words.push({n:nn,v:vars(w[1])})}else h+='<span class="mk">'+w[0]+'</span> '});h+='<span class="vn">﴿'+v.n+'﴾</span> '});
 tx.innerHTML=h;$('st-t').textContent=d.title||('سمّع الورد - اليوم '+d.ar+' ('+d.range+')')}
-function keep(prev,nx){var t;for(t=0;t<prev.st.length;t++)if(prev.st[t]==2&&t>=S0.i&&!(prev.tl&&prev.tl.indexOf(t)>=0))nx.st[t]=2;if(nx.i<prev.i&&listening&&0)nx.i=prev.i;return nx}
+function keep(prev,nx){var t;if(nx.i<prev.i&&listening&&0)nx.i=prev.i;return nx}
 function commit(){if(!S)return;if(sess.length>consumed){S=keep(S,align(S0,prep(sess.slice(base)),true));consumed=sess.length}paint(S)}
 function show(){var d=copy(S);if(sess.length>consumed)d=keep(S,align(S0,prep(sess.slice(base)),false));paint(d)}
 
@@ -176,24 +184,24 @@ return [].concat.apply([],segs)}
 function reset(){clearTimeout(timer);if(rec){try{rec.onend=null;rec.abort()}catch(e){}rec=null}listening=false;finished=false;sess=[];consumed=0;base=0;S=fresh();S0=copy(S);go.textContent='ابدأ التسميع';go.className='';ms.textContent='';paint(S)}
 function start(){if(!SR){ms.textContent='المتصفح ده مش بيدعم التعرف على الصوت. افتح الصفحة في Chrome أو Safari (مش جوه تطبيق انستجرام).';return}
 if(listening){stop();return}
-var r=new SR();r.lang='ar-SA';r.continuous=true;r.interimResults=true;rec=r;sess=[];consumed=0;base=0;
+startT=Date.now();lastT=Date.now();var r=mk();rec=r;listening=true;go.textContent='إيقاف';go.className='live';ms.textContent='سمّع... بسم الله';try{r.start()}catch(x){}paint(S)}
+function mk(){var r=new SR();r.lang='ar-SA';r.continuous=true;r.interimResults=true;sess=[];consumed=0;base=0;
 r.maxAlternatives=5;try{if(window.SpeechRecognitionPhrase&&'phrases' in r){var ph=[],pi;for(pi=S0.i;pi<Math.min(words.length,S0.i+40);pi++)ph.push(new SpeechRecognitionPhrase(words[pi].n,6));r.phrases=ph}}catch(x){}
-startT=Date.now();lastT=Date.now();r.onresult=function(e){fails=0;lastT=Date.now();var nw=collect(e.results),fin=e.results[e.results.length-1].isFinal;
+r.onresult=function(e){fails=0;lastT=Date.now();var nw=collect(e.results),fin=e.results[e.results.length-1].isFinal;
 if(nw.length<consumed)consumed=nw.length;if(nw.length<base)base=nw.length;sess=nw;
 clearTimeout(timer);if(fin){commit()}else{show();timer=setTimeout(commit,1400)}};
 r.onerror=function(e){if(e.error=='not-allowed'||e.error=='service-not-allowed'){ms.textContent='لازم تسمح للمتصفح باستخدام الميكروفون.';listening=false;go.textContent='ابدأ التسميع';go.className=''}else if(e.error=='no-speech'){ms.textContent='مش سامع صوت، قرّب من الميكروفون.'}else if(e.error!='aborted'){ms.textContent='حصلت مشكلة في التعرف على الصوت ('+e.error+').'}};
-r.onend=function(){if(listening&&rec===r){commit();S0=copy(S);sess=[];consumed=0;base=0;if(Date.now()-startT>1500)fails=0;if(++fails>25){stop(true);ms.textContent='الميكروفون وقف. اضغط ابدأ التسميع تاني.';return}setTimeout(function(){if(listening&&rec===r){startT=Date.now();try{r.start()}catch(x){try{var r2=new SR();rec=null;stop(true);ms.textContent='اضغط ابدأ التسميع تاني.'}catch(y){}}}},Math.min(1500,fails*60))}};
-listening=true;go.textContent='إيقاف';go.className='live';ms.textContent='سمّع... بسم الله';
-try{r.start()}catch(x){}paint(S)}
+r.onend=function(){if(listening&&rec===r){commit();S0=copy(S);sess=[];consumed=0;base=0;if(Date.now()-startT>1500)fails=0;if(++fails>25){stop(true);ms.textContent='الميكروفون وقف. اضغط ابدأ التسميع تاني.';return}setTimeout(function(){if(listening&&rec===r){startT=Date.now();lastT=Date.now();var r2=mk();rec=r2;try{r2.start()}catch(x){setTimeout(function(){if(listening&&rec===r2){try{r2.start()}catch(y){}}},500)}}},Math.min(1000,fails*40))}};
+return r}
 function stop(quiet){clearTimeout(timer);commit();listening=false;go.textContent='ابدأ التسميع';go.className='';if(rec){var r=rec;rec=null;try{r.onend=null;r.stop()}catch(e){}}paint(S);if(!quiet&&(!ms.textContent||/سمّع/.test(ms.textContent)))ms.textContent='اتوقف التسميع. تقدر تكمل أو تعيد من الأول.'}
 function skip(){if(!S||finished||S.i>=words.length)return;commit();S.st[S.i]=2;S.i++;S.nz=0;S0=copy(S);base=sess.length;consumed=sess.length;ms.textContent='اتحسبت غلطة وكمّلنا للكلمة اللي بعدها.';paint(S)}
-if($('sk'))$('sk').onclick=skip;setInterval(function(){if(listening&&rec&&Date.now()-lastT>20000){lastT=Date.now();try{rec.abort()}catch(e){}}},4000);
+if($('sk'))$('sk').onclick=skip;setInterval(function(){if(listening&&rec&&Date.now()-lastT>7000){lastT=Date.now();try{rec.abort()}catch(e){}}},4000);
 go.onclick=start;rs.onclick=function(){reset();ms.textContent='رجعنا من الأول.'};
 $('cl').onclick=function(){reset();ov.className='ov'};
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-rec]');if(!b)return;render(b.getAttribute('data-rec'));reset();ov.className='ov on'});
 ov.addEventListener('click',function(e){if(e.target===ov){reset();ov.className='ov'}});
 window.__ydqOpen=function(title,vs){VERSES['rv']={ar:'',range:'',title:title,verses:vs};render('rv');reset();ov.className='ov on'};
-window.__ydq={skip:function(S1){var x=copy(S1);x.st[x.i]=2;x.i++;return x},align:align,prep:prep,setWords:function(a){words=a.map(function(x){return {n:norm(x),v:vars(x)}})},fresh:fresh,reds:reds};
+window.__ydq={weak:function(){return weak},skip:function(S1){var x=copy(S1);x.st[x.i]=2;x.i++;return x},align:align,prep:prep,setWords:function(a){words=a.map(function(x){return {n:norm(x),v:vars(x)}})},fresh:fresh,reds:reds};
 })();
 </script><script>
 (function(){var f=document.getElementById('jf'),i=document.getElementById('jn'),m=document.getElementById('jm');
