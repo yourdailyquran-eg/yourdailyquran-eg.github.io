@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="ydq-v" content="6"><script>(function(){try{var m=document.querySelector('meta[name="ydq-v"]');if(!m||sessionStorage.getItem("ydqv4"))return;fetch(location.pathname+"?v="+Date.now(),{cache:"reload"}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="ydq-v" content="(\d+)"/);if(x&&x[1]!==m.content){sessionStorage.setItem("ydqv4","1");location.reload()}}).catch(function(){})}catch(e){}})()</script>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="ydq-v" content="7"><script>(function(){try{var m=document.querySelector('meta[name="ydq-v"]');if(!m||sessionStorage.getItem("ydqv4"))return;fetch(location.pathname+"?v="+Date.now(),{cache:"reload"}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="ydq-v" content="(\d+)"/);if(x&&x[1]!==m.content){sessionStorage.setItem("ydqv4","1");location.reload()}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ابدأ من الأول - وردك اليومي</title>
 <meta name="description" content="ورد قرآني قصير كل يوم، من أول البقرة. ابدأ من اليوم الأول واحفظ معنا يومًا بيوم.">
@@ -92,8 +92,9 @@ return o}
 function likeS(a,b){if(!a||!b)return false;if(a==b)return true;var l=Math.max(a.length,b.length);return l>2&&1-lev(a,b)/l>=0.85}
 function lev(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++){d[i]=[i]}for(j=1;j<=n;j++)d[0][j]=j;
 for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[m][n]}
+function ph(s){return s.replace(/[صثش]/g,'س').replace(/[ذظ]/g,'ز').replace(/ض/g,'د').replace(/ط/g,'ت').replace(/[قغ]/g,'ك').replace(/[حخ]/g,'ه').replace(/[عء]/g,'ا').replace(/ه$/,'ا').replace(/ا+/g,'ا')}
 function like(a,b){if(!a||!b)return false;if(a==b)return true;var l=Math.max(a.length,b.length);if(l<=2)return false;
-var r=1-lev(a,b)/l;return r>=(l<=3?0.66:l<=5?0.6:0.62)}
+var th=l<=3?0.66:l<=5?0.6:0.62;if(1-lev(a,b)/l>=th)return true;var pa=ph(a),pb=ph(b);if(pa==pb&&l>=3)return true;var l2=Math.max(pa.length,pb.length);return l2>2&&1-lev(pa,pb)/l2>=(l2<=3?0.7:l2<=5?0.67:0.66)}
 function prep(arr){var o=[],i;for(i=0;i<arr.length;i++){var w=norm(arr[i]);if(!w)continue;
 if(w=='الف'&&norm(arr[i+1]||'')=='لام'&&norm(arr[i+2]||'')=='ميم'){o.push('الم');i+=2;continue}o.push(w)}return o}
 function fresh(){var st=[],t;for(t=0;t<words.length;t++)st[t]=0;return {st:st,i:0,nz:0}}
@@ -106,7 +107,7 @@ function LJ(w,i,c){var k,j,v=[''];for(k=0;k<c;k++){if(i+k>=words.length)return f
 for(k=0;k<v.length;k++)if(like(w,v[k]))return true;return false}
 /* Alignment: edit-distance (DP) between the heard tokens and the expected words, from the session start state.
    match=ok, wrong word in place=red, word never heard=orange, extra heard token=ignored. */
-function sim(w,i){var v=words[i].v,k,b=0,r;if(!w)return 0;for(k=0;k<v.length;k++){if(w==v[k])return 1;var l=Math.max(w.length,v[k].length);r=1-lev(w,v[k])/l;if(r>b&&like(w,v[k]))b=r}return b}
+function sim(w,i){var v=words[i].v,k,b=0,r;if(!w)return 0;for(k=0;k<v.length;k++){if(w==v[k])return 1;var l=Math.max(w.length,v[k].length);r=Math.max(1-lev(w,v[k])/l,0.5*(1-lev(ph(w),ph(v[k]))/Math.max(ph(w).length,ph(v[k]).length))+0.3);if(r>b&&like(w,v[k]))b=r}return b}
 function align(s0,toks,commit){var n=words.length,p0=s0.i,m=toks.length,s=copy(s0),i,j;
 if(!m||p0>=n)return s;
 var K=Math.min(n-p0,2*m+10),INF=1e9,D=[],B=[],cache={};
@@ -155,7 +156,7 @@ function keep(prev,nx){var t;for(t=0;t<prev.st.length;t++)if(prev.st[t]==2&&t>=S
 function commit(){if(!S)return;if(sess.length>consumed){S=keep(S,align(S0,prep(sess.slice(base)),true));consumed=sess.length}paint(S)}
 function show(){var d=copy(S);if(sess.length>consumed)d=keep(S,align(S0,prep(sess.slice(base)),false));paint(d)}
 
-var fails=0,lowc=false,weak={},startT=0;
+var lastT=0,fails=0,lowc=false,weak={},startT=0;
 function same(a,b){a=norm(a);b=norm(b);return !!a&&!!b&&(a==b||like(a,b))}
 function pre(L0,t){if(!L0.length||t.length<L0.length)return false;var c=0,k;for(k=0;k<L0.length;k++)if(same(L0[k],t[k]))c++;return L0.length==1?c==1:c>=Math.ceil(L0.length*0.8)}
 function bestAlt(res){var best=res[0],bs=-1,k,t,sc,x,j,n=words.length,w0=S0?S0.i:0;
@@ -177,16 +178,17 @@ function start(){if(!SR){ms.textContent='المتصفح ده مش بيدعم ا�
 if(listening){stop();return}
 var r=new SR();r.lang='ar-SA';r.continuous=true;r.interimResults=true;rec=r;sess=[];consumed=0;base=0;
 r.maxAlternatives=5;try{if(window.SpeechRecognitionPhrase&&'phrases' in r){var ph=[],pi;for(pi=S0.i;pi<Math.min(words.length,S0.i+40);pi++)ph.push(new SpeechRecognitionPhrase(words[pi].n,6));r.phrases=ph}}catch(x){}
-startT=Date.now();r.onresult=function(e){fails=0;var nw=collect(e.results),fin=e.results[e.results.length-1].isFinal;
+startT=Date.now();lastT=Date.now();r.onresult=function(e){fails=0;lastT=Date.now();var nw=collect(e.results),fin=e.results[e.results.length-1].isFinal;
 if(nw.length<consumed)consumed=nw.length;if(nw.length<base)base=nw.length;sess=nw;
 clearTimeout(timer);if(fin){commit()}else{show();timer=setTimeout(commit,1400)}};
 r.onerror=function(e){if(e.error=='not-allowed'||e.error=='service-not-allowed'){ms.textContent='لازم تسمح للمتصفح باستخدام الميكروفون.';listening=false;go.textContent='ابدأ التسميع';go.className=''}else if(e.error=='no-speech'){ms.textContent='مش سامع صوت، قرّب من الميكروفون.'}else if(e.error!='aborted'){ms.textContent='حصلت مشكلة في التعرف على الصوت ('+e.error+').'}};
-r.onend=function(){if(listening&&rec===r){commit();S0=copy(S);sess=[];consumed=0;base=0;if(Date.now()-startT>1500)fails=0;if(++fails>6){stop(true);ms.textContent='الميكروفون وقف. اضغط ابدأ التسميع تاني.';return}setTimeout(function(){if(listening&&rec===r){startT=Date.now();try{r.start()}catch(x){try{var r2=new SR();rec=null;stop(true);ms.textContent='اضغط ابدأ التسميع تاني.'}catch(y){}}}},200)}};
+r.onend=function(){if(listening&&rec===r){commit();S0=copy(S);sess=[];consumed=0;base=0;if(Date.now()-startT>1500)fails=0;if(++fails>25){stop(true);ms.textContent='الميكروفون وقف. اضغط ابدأ التسميع تاني.';return}setTimeout(function(){if(listening&&rec===r){startT=Date.now();try{r.start()}catch(x){try{var r2=new SR();rec=null;stop(true);ms.textContent='اضغط ابدأ التسميع تاني.'}catch(y){}}}},Math.min(1500,fails*60))}};
 listening=true;go.textContent='إيقاف';go.className='live';ms.textContent='سمّع... بسم الله';
 try{r.start()}catch(x){}paint(S)}
 function stop(quiet){clearTimeout(timer);commit();listening=false;go.textContent='ابدأ التسميع';go.className='';if(rec){var r=rec;rec=null;try{r.onend=null;r.stop()}catch(e){}}paint(S);if(!quiet&&(!ms.textContent||/سمّع/.test(ms.textContent)))ms.textContent='اتوقف التسميع. تقدر تكمل أو تعيد من الأول.'}
 function skip(){if(!S||finished||S.i>=words.length)return;commit();S.st[S.i]=2;S.i++;S.nz=0;S0=copy(S);base=sess.length;consumed=sess.length;ms.textContent='اتحسبت غلطة وكمّلنا للكلمة اللي بعدها.';paint(S)}
-if($('sk'))$('sk').onclick=skip;go.onclick=start;rs.onclick=function(){reset();ms.textContent='رجعنا من الأول.'};
+if($('sk'))$('sk').onclick=skip;setInterval(function(){if(listening&&rec&&Date.now()-lastT>20000){lastT=Date.now();try{rec.abort()}catch(e){}}},4000);
+go.onclick=start;rs.onclick=function(){reset();ms.textContent='رجعنا من الأول.'};
 $('cl').onclick=function(){reset();ov.className='ov'};
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-rec]');if(!b)return;render(b.getAttribute('data-rec'));reset();ov.className='ov on'});
 ov.addEventListener('click',function(e){if(e.target===ov){reset();ov.className='ov'}});
