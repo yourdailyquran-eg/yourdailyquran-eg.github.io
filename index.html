@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="ydq-v" content="14"><script>(function(){try{var m=document.querySelector('meta[name="ydq-v"]');if(!m||sessionStorage.getItem("ydqv4"))return;fetch(location.pathname+"?v="+Date.now(),{cache:"reload"}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="ydq-v" content="(\d+)"/);if(x&&x[1]!==m.content){sessionStorage.setItem("ydqv4","1");location.reload()}}).catch(function(){})}catch(e){}})()</script>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="ydq-v" content="15"><script>(function(){try{var m=document.querySelector('meta[name="ydq-v"]');if(!m||sessionStorage.getItem("ydqv4"))return;fetch(location.pathname+"?v="+Date.now(),{cache:"reload"}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="ydq-v" content="(\d+)"/);if(x&&x[1]!==m.content){sessionStorage.setItem("ydqv4","1");location.reload()}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ابدأ من الأول - وردك اليومي</title>
 <meta name="description" content="ورد قرآني قصير كل يوم، من أول البقرة. ابدأ من اليوم الأول واحفظ معنا يومًا بيوم.">
@@ -185,7 +185,7 @@ return [].concat.apply([],segs)}
 function reset(){clearTimeout(timer);if(rec){try{rec.onend=null;rec.abort()}catch(e){}rec=null}listening=false;finished=false;sess=[];consumed=0;base=0;S=fresh();S0=copy(S);go.textContent='ابدأ التسميع';go.className='';ms.textContent='';paint(S)}
 function start(){if(!SR){ms.textContent='المتصفح ده مش بيدعم التعرف على الصوت. افتح الصفحة في Chrome أو Safari (مش جوه تطبيق انستجرام).';return}
 if(listening){stop();return}
-if(finished||S.i>0||sess.length||S.st.some(function(x){return x})){reset()}
+S0=copy(S);sess=[];consumed=0;base=0;
 startT=Date.now();lastT=Date.now();var r=mk();rec=r;listening=true;go.textContent='إيقاف';go.className='live';ms.textContent='سمّع... بسم الله';try{r.start()}catch(x){}paint(S)}
 function mk(){var r=new SR();r.lang='ar-SA';r.continuous=true;r.interimResults=true;sess=[];consumed=0;base=0;
 r.maxAlternatives=5;try{if(window.SpeechRecognitionPhrase&&'phrases' in r){var ph=[],pi;for(pi=S0.i;pi<Math.min(words.length,S0.i+40);pi++)ph.push(new SpeechRecognitionPhrase(words[pi].n,6));r.phrases=ph}}catch(x){}
