@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>مولّد الورد</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(circle at 50% 0%,#12493f 0%,#0a2b26 55%,#06171a 100%);min-height:100vh;color:#f6efd9;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:22px 16px 60px}
+.wrap{max-width:520px;margin:0 auto}
+h1{font-size:24px;text-align:center;color:#ffd96a;margin:6px 0 4px}
+.s{text-align:center;color:#d8b660;font-size:14px;margin-bottom:20px;direction:ltr;letter-spacing:2px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(216,182,96,.35);border-radius:16px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:14px;color:#d8b660;margin:10px 0 5px}
+select,input{width:100%;padding:13px;border-radius:12px;border:1px solid rgba(216,182,96,.5);background:#0a2b26;color:#fff;font-size:17px}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.days{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.days button{flex:1 0 28%;padding:10px 4px;border-radius:12px;border:1px solid rgba(216,182,96,.5);background:transparent;color:#f6efd9;font-size:14px}
+.go{width:100%;padding:16px;border-radius:14px;border:0;background:#c9a24a;color:#1a1405;font-size:19px;font-weight:700;margin-top:8px}
+.go:disabled{opacity:.5}
+.bar{height:10px;background:rgba(255,255,255,.15);border-radius:5px;margin-top:14px;overflow:hidden;display:none}
+.bar b{display:block;height:100%;width:0;background:#d8b660;float:right;transition:width .3s}
+#log{font-size:14px;color:#d8b660;text-align:center;margin-top:10px;min-height:20px}
+#err{color:#ff9d9d;font-size:15px;text-align:center;margin-top:10px;display:none}
+#res{display:none;text-align:center}
+video{width:100%;max-width:300px;border-radius:12px;margin:6px auto;display:block;background:#000}
+.dl{display:block;width:100%;padding:15px;border-radius:14px;background:#c9a24a;color:#1a1405;font-weight:700;font-size:18px;text-decoration:none;margin-top:10px;border:0}
+.sh{background:transparent;color:#f6efd9;border:1px solid rgba(216,182,96,.6)}
+.n{font-size:12.5px;color:#9fb5a8;text-align:center;margin-top:16px;line-height:1.7}
+</style></head><body><div class="wrap">
+<h1>مولّد الورد</h1><div class="s">YOUR DAILY QURAN</div>
+<div class="card">
+<label>اختصار حسب اليوم</label>
+<div class="days" id="days"></div>
+<label>السورة</label><select id="surah"></select>
+<div class="row"><div><label>من آية</label><input id="from" type="number" inputmode="numeric" min="1" value="1"></div><div><label>إلى آية</label><input id="to" type="number" inputmode="numeric" min="1" value="5"></div><div><label>رقم الحلقة</label><input id="ep" type="number" inputmode="numeric" min="1" value="1"></div></div>
+<button class="go" id="go">إنشاء الفيديو</button>
+<div class="bar" id="bar"><b id="pb"></b></div><div id="log"></div><div id="err"></div>
+</div>
+<div class="card" id="res"><video id="vid" controls playsinline></video>
+<a class="dl" id="dl" download="quran.mp4">تحميل الفيديو</a>
+<button class="dl sh" id="sh" style="display:none">مشاركة / حفظ</button></div>
+<div class="n">افتح الصفحة في Chrome. الإنشاء بياخد من 3 إلى 8 دقايق حسب التليفون، سيب الشاشة مفتوحة لحد ما يخلص. أول مرة بينزّل أدوات المعالجة (حوالي 30 ميجا) وبعد كده بتتحفظ.</div>
+</div>
+<script src="assets.js"></script><script src="ffmpeg.js"></script><script src="app.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+const DAYS=[[1,2,1,5],[2,2,6,10],[3,2,11,14],[4,2,15,18],[5,2,19,20],[6,2,21,22]];
+(async()=>{
+ let ch=[];
+ try{const r=await fetch('https://api.quran.com/api/v4/chapters?language=ar');ch=(await r.json()).chapters}catch(e){}
+ const s=$('surah');
+ if(ch.length)ch.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.id+'. '+c.name_arabic;s.appendChild(o)});
+ else for(let i=1;i<=114;i++){const o=document.createElement('option');o.value=i;o.textContent='سورة رقم '+i;s.appendChild(o)}
+ s.value='2';
+})();
+DAYS.forEach(d=>{const b=document.createElement('button');b.textContent='اليوم '+QMaker.toAr(d[0]);b.onclick=()=>{$('surah').value=d[1];$('from').value=d[2];$('to').value=d[3];$('ep').value=d[0]};$('days').appendChild(b)});
+QMaker.setLog(m=>$('log').textContent=m);
+QMaker.setProg(p=>{$('bar').style.display='block';$('pb').style.width=(p*100).toFixed(0)+'%'});
+let lock=null;
+$('go').onclick=async()=>{
+ $('err').style.display='none';$('res').style.display='none';$('go').disabled=true;
+ try{lock=await navigator.wakeLock?.request('screen')}catch(e){}
+ try{
+  const r=await QMaker.generate({surah:$('surah').value,from:$('from').value,to:$('to').value,ep:$('ep').value});
+  const url=URL.createObjectURL(r.blob);
+  $('vid').src=url;$('dl').href=url;$('dl').download=r.name;$('res').style.display='block';
+  $('log').textContent='الفيديو جاهز ✔';
+  const f=new File([r.blob],r.name,{type:'video/mp4'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){$('sh').style.display='block';$('sh').onclick=()=>navigator.share({files:[f]}).catch(()=>{})}
+  $('res').scrollIntoView({behavior:'smooth'});
+ }catch(e){$('err').textContent=(e&&e.message)||String(e);$('err').style.display='block';$('log').textContent=''}
+ $('go').disabled=false;try{lock&&lock.release()}catch(e){}
+};
+</script></body></html>
