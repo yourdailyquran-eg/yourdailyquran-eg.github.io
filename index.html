@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="ydq-v" content="12"><script>(function(){try{var m=document.querySelector('meta[name="ydq-v"]');if(!m||sessionStorage.getItem("ydqv4"))return;fetch(location.pathname+"?v="+Date.now(),{cache:"reload"}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="ydq-v" content="(\d+)"/);if(x&&x[1]!==m.content){sessionStorage.setItem("ydqv4","1");location.reload()}}).catch(function(){})}catch(e){}})()</script>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="ydq-v" content="13"><script>(function(){try{var m=document.querySelector('meta[name="ydq-v"]');if(!m||sessionStorage.getItem("ydqv4"))return;fetch(location.pathname+"?v="+Date.now(),{cache:"reload"}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="ydq-v" content="(\d+)"/);if(x&&x[1]!==m.content){sessionStorage.setItem("ydqv4","1");location.reload()}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ابدأ من الأول - وردك اليومي</title>
 <meta name="description" content="ورد قرآني قصير كل يوم، من أول البقرة. ابدأ من اليوم الأول واحفظ معنا يومًا بيوم.">
@@ -147,8 +147,8 @@ if(commit&&lastOk>=0){for(t=lastOk+1;t<=last;t++){o=ops[t];if(o.op=='del'&&s.st[
 endJ=ops[lastOk].nj;for(t=lastOk+1;t<=last;t++){o=ops[t];if(o.op=='sub')endJ=o.nj}}
 /* heard-but-wrong at the tail: a real word that fits nothing near the next expected words goes red right away */
 var tail=[],q;for(t=ops.length-1;t>=0&&ops[t].op=='ins';t--)tail.unshift(ops[t]);
-if(lastOk>=0||last<0||ops.length){var gotRed=0;for(q=0;q<tail.length&&p0+endJ<n;q++){var tk=toks[tail[q].i];if(tk.length>=2&&weak[tk]&&sim(tk,p0+endJ)==0&&!near(tk,X(p0+endJ))&&sim(tk,p0+endJ+1)==0){s.st[p0+endJ]=3;endJ++;continue}
-if(tk.length>=2&&!near(tk,X(p0+endJ))&&sim(tk,p0+endJ)==0&&(p0+endJ+1>=n||sim(tk,p0+endJ+1)==0)&&(p0+endJ+2>=n||sim(tk,p0+endJ+2)==0)&&!(p0+endJ>0&&sim(tk,p0+endJ-1)>0)){s.st[p0+endJ]=2;(s.tl=s.tl||[]).push(p0+endJ);endJ++}else break}}
+if(lastOk>=0||last<0||ops.length){var gotRed=0;for(q=0;q<tail.length&&p0+endJ<n;q++){var tk=toks[tail[q].i];if(tk.length>=2&&weak[tk]&&sim(tk,p0+endJ)==0&&!(p0+endJ>0&&sim(tk,p0+endJ-1)>0)){s.st[p0+endJ]=3;endJ++;continue}
+if(tk.length>=2&&sim(tk,p0+endJ)==0&&!(p0+endJ>0&&sim(tk,p0+endJ-1)>0)){s.st[p0+endJ]=2;(s.tl=s.tl||[]).push(p0+endJ);endJ++}else break}}
 s.i=p0+endJ;s.nz=0;return s}
 function near(w,x){if(!w||!x)return false;var l=Math.max(w.length,x.length);return 1-lev(w,x)/l>=0.34||1-lev(ph(w),ph(x))/Math.max(ph(w).length,ph(x).length,1)>=0.4||(w[0]==x[0]&&l<=5)}
 function reds(s){var c=0,t;for(t=0;t<s.st.length;t++)if(s.st[t]==2)c++;return c}
