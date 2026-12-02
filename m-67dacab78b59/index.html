@@ -142,6 +142,8 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:8}
   <h2>التنبيهات 🔔</h2>
   <button id="bnotif" class="pri">فعّل التنبيهات</button>
   <button id="bsound">🔊 الصوت شغال</button>
+  <button id="brs">🔄 رجّع الجدول الأصلي</button>
+  <button id="bra" style="background:#5a2a4a">🗑️ رجّع كل حاجة من الأول</button>
   <button id="bics">📅 حط المواعيد في تقويم الموبايل (٧ أيام)</button>
   <div class="hint">التنبيهات بتشتغل والصفحة مفتوحة أو متثبتة. التقويم هو اللي بيرن لوحده حتى لو الصفحة مقفولة. تقدر كمان تضغط ⋮ في كروم وتختار "إضافة إلى الشاشة الرئيسية".</div>
 </div>
@@ -190,7 +192,17 @@ var KEY='plan.v1';
 var S={done:{},mood:{},reward:'',sound:true,focus:0,focusMin:0,night:0,timer:null,notified:{},shift:{}};
 function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);for(var k in o)S[k]=o[k];}}catch(e){}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
-load();
+function sane(){
+  var d=S.shift,o={};
+  if(d&&typeof d==='object'&&!Array.isArray(d)){for(var k in d){var v=d[k];if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!v||typeof v!=='object')continue;var q={};for(var id in v){var n=+v[id];if(isFinite(n)&&n>0&&n<=1380)q[id]=Math.round(n/60)*60;}o[k]=q;}}
+  S.shift=o;
+  ['done','mood','notified'].forEach(function(f){if(!S[f]||typeof S[f]!=='object'||Array.isArray(S[f]))S[f]={};});
+  ['focus','focusMin','night'].forEach(function(f){S[f]=isFinite(+S[f])?+S[f]:0;});
+  if(typeof S.reward!=='string')S.reward='';
+}
+function resetSchedule(){S.shift={};S.notified={};save();}
+function resetAll(){S={done:{},mood:{},reward:'',sound:true,focus:0,focusMin:0,night:0,timer:null,notified:{},shift:{}};try{localStorage.removeItem(KEY);}catch(e){}save();}
+load();sane();
 
 function cairo(d){
   d=d||new Date();
@@ -208,7 +220,7 @@ function ar(n){return String(n).replace(/\d/g,function(d){return AR[d]});}
 function t12(t){var m=mins(t),h=Math.floor(m/60),mm=m%60;var s=h>=12?'م':'ص';var h2=h%12||12;return ar(h2+':'+('0'+mm).slice(-2))+' '+s;}
 function hm(m){m=Math.max(0,Math.min(1439,m));return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2);}
 function planKey(key){var sh=(S.shift&&S.shift[key])||{};return planFor(dowOf(key)).map(function(i){var o=sh[i.id]||0;if(!o)return i;var c={};for(var k in i)c[k]=i[k];c.t=hm(mins(i.t)+o);c.moved=o;return c;}).sort(function(a,b){return mins(a.t)-mins(b.t)});}
-function postpone(key,id){var base=planFor(dowOf(key)).filter(function(i){return i.id===id})[0];if(!base)return;S.shift=S.shift||{};S.shift[key]=S.shift[key]||{};var cur=S.shift[key][id]||0;if(mins(base.t)+cur+60>1439){toast('مفيش وقت النهارده، سيبها لبكرة 🙂');return;}S.shift[key][id]=cur+60;save();toast('اتأجلت ساعة ⏭️ بس متنساهاش');render();}
+function postpone(key,id){try{sane();}catch(e){}var base=planFor(dowOf(key)).filter(function(i){return i.id===id})[0];if(!base)return;S.shift=S.shift||{};S.shift[key]=S.shift[key]||{};var cur=S.shift[key][id]||0;if(mins(base.t)+cur+60>1439){toast('مفيش وقت النهارده، سيبها لبكرة 🙂');return;}S.shift[key][id]=cur+60;save();toast('اتأجلت ساعة ⏭️ بس متنساهاش');render();}
 function isDone(key,id){return !!(S.done[key]&&S.done[key][id]);}
 function dayStats(key){var p=planKey(key),c=0;p.forEach(function(i){if(isDone(key,i.id))c++});return {n:p.length,c:c,pct:p.length?Math.round(c/p.length*100):0};}
 function qualifies(key){var s=dayStats(key);return s.c>=2||s.pct>=60;}
@@ -415,6 +427,8 @@ document.addEventListener('click',function(e){
   if(t.id==='bnotif'){if('Notification' in window)Notification.requestPermission().then(function(){updateNotifBtn();if(Notification.permission==='granted'){notify('التنبيهات شغالة ✅','هفكرك في مواعيدك');}});return;}
   if(t.id==='bsound'){S.sound=!S.sound;save();render();if(S.sound)beep();return;}
   if(t.id==='celx'){$('cel').style.display='none';return;}
+  if(t.id==='brs'){if(confirm('ترجّع الجدول لمواعيده الأصلية؟ النقاط والسلسلة وعلامات الصح مش هتتمس.')){resetSchedule();toast('الجدول رجع زي الأول ✅');render();}return;}
+  if(t.id==='bra'){if(confirm('تمسح كل حاجة؟ النقاط والسلسلة وعلامات الصح والتأجيلات كلها هترجع من الصفر.')&&confirm('متأكد؟ مفيش رجوع بعد كده.')){resetAll();sel=cairo().key;toast('رجعنا من الأول 🌱');render();}return;}
   if(t.id==='bics'){ics();return;}
 });
 $('reward').addEventListener('input',function(e){S.reward=e.target.value.slice(0,80);save();});
