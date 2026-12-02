@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14122b">
+<meta name="robots" content="noindex,nofollow">
+<title>خطتي اليومية</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#14122b;--bg2:#1d1a3d;--card:#25224d;--card2:#2f2b60;--tx:#f4f2ff;--mut:#a9a5d6;--acc:#ffd23f;--grn:#3ddc97;--red:#ff6b6b;--pur:#8b7bff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:radial-gradient(1200px 600px at 50% -200px,#3a2f8f 0,var(--bg) 60%) fixed,var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Naskh Arabic",system-ui,sans-serif;min-height:100vh;padding:14px 14px 90px;max-width:560px;margin:0 auto;line-height:1.5}
+h1,h2,h3,p{margin:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}
+.hi{font-size:22px;font-weight:800}
+.sub{color:var(--mut);font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.chip b{color:var(--acc)}
+.card{background:var(--card);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.now{background:linear-gradient(135deg,#4b3fd0,#7a4bd8);position:relative;overflow:hidden}
+.now.done{background:linear-gradient(135deg,#169e6b,#2fc58b)}
+.now .lbl{font-size:13px;opacity:.85;font-weight:700}
+.now .big{font-size:26px;font-weight:900;margin:2px 0 4px}
+.now .cd{font-size:15px;opacity:.95}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;border:0;border-radius:14px;padding:11px 16px;font-weight:800;cursor:pointer;color:var(--tx);background:var(--card2)}
+button:active{transform:scale(.97)}
+.pri{background:var(--acc);color:#2a2200}
+.ghost{background:rgba(255,255,255,.16)}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 auto;min-width:58px;text-align:center;background:var(--card);border-radius:16px;padding:8px 6px;font-size:13px;color:var(--mut);border:2px solid transparent}
+.day b{display:block;font-size:18px;color:var(--tx)}
+.day.sel{border-color:var(--acc);color:var(--acc)}
+.day.today b{color:var(--acc)}
+.day i{display:block;font-style:normal;font-size:11px;height:14px}
+.ring{width:84px;height:84px;flex:none}
+.rowhead{display:flex;align-items:center;gap:14px}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:12px;margin:10px 0;border:2px solid transparent;transition:.2s}
+.item.cur{border-color:var(--acc)}
+.item.miss{border-color:rgba(255,107,107,.55)}
+.item.ok{opacity:.72}
+.item.ok .t{text-decoration:line-through}
+.chk{flex:none;width:46px;height:46px;border-radius:50%;border:3px solid var(--mut);background:transparent;padding:0;display:grid;place-items:center;font-size:26px;color:transparent}
+.item.ok .chk{background:var(--grn);border-color:var(--grn);color:#073b27}
+.em{font-size:28px;flex:none}
+.mini{display:flex;flex-direction:column;gap:4px}.mini button{padding:4px 9px;font-size:16px;border-radius:10px}
+.tm{font-size:13px;color:var(--mut)}
+.t{font-weight:800;font-size:17px}
+.nt{font-size:13px;color:var(--mut)}
+.tag{font-size:12px;font-weight:800;border-radius:8px;padding:2px 8px;margin-inline-start:6px}
+.tag.m{background:rgba(255,107,107,.2);color:var(--red)}
+.tag.c{background:rgba(255,210,63,.2);color:var(--acc)}
+h2{font-size:18px;margin-bottom:8px}
+.moods{display:flex;gap:8px}
+.moods button{flex:1;font-size:15px;padding:10px 4px}
+.moods button.sel{outline:3px solid var(--acc)}
+.msg{margin-top:10px;color:var(--mut);font-size:15px;min-height:22px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:6px}
+.bar{flex:1;text-align:center;font-size:11px;color:var(--mut)}
+.bar div{background:var(--pur);border-radius:8px 8px 3px 3px;min-height:4px;margin-bottom:4px}
+.bar.t div{background:var(--acc)}
+.badges{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.bd{background:var(--card2);border-radius:14px;padding:10px;font-size:13px;opacity:.38;filter:grayscale(1)}
+.bd.on{opacity:1;filter:none}
+.bd b{display:block;font-size:15px}
+input[type=text]{width:100%;font:inherit;background:var(--bg2);color:var(--tx);border:2px solid var(--card2);border-radius:12px;padding:10px;margin-top:6px}
+.lvl{height:12px;background:var(--bg2);border-radius:99px;overflow:hidden;margin-top:8px}
+.lvl div{height:100%;background:linear-gradient(90deg,var(--grn),var(--acc));width:0;transition:width .5s}
+.set{display:flex;flex-direction:column;gap:8px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:#fff;color:#1b1840;border-radius:16px;padding:12px 18px;font-weight:800;box-shadow:0 8px 30px rgba(0,0,0,.4);transition:transform .35s;z-index:9;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:8}
+.timer{font-size:44px;font-weight:900;letter-spacing:2px;direction:ltr;text-align:center;margin:6px 0}
+.hint{font-size:12px;color:var(--mut);margin-top:6px}
+.empty{text-align:center;color:var(--mut);padding:20px}
+</style>
+</head>
+<body>
+<canvas id="cf"></canvas>
+<div class="top">
+  <div><div class="hi" id="hi"></div><div class="sub" id="sub"></div></div>
+  <div class="chips"><div class="chip">🔥 <b id="streak">0</b></div><div class="chip">⭐ <b id="xp">0</b></div></div>
+</div>
+
+<div class="card now" id="now"></div>
+<div class="card" id="quote" style="text-align:center"></div>
+
+<div class="days" id="days"></div>
+
+<div class="card">
+  <div class="rowhead">
+    <svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#3b3779" stroke-width="12"/><circle id="rg" cx="50" cy="50" r="42" fill="none" stroke="#3ddc97" stroke-width="12" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" transform="rotate(-90 50 50)"/><text id="rt" x="50" y="58" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">0%</text></svg>
+    <div><h2 id="dtitle"></h2><div class="sub" id="dsub"></div></div>
+  </div>
+  <div id="list"></div>
+</div>
+
+<div class="card">
+  <h2>حاسس بإيه دلوقتي؟</h2>
+  <div class="moods" id="moods">
+    <button data-m="t">😴 تعبان</button><button data-m="n">😐 عادي</button><button data-m="g">💪 جاهز</button>
+  </div>
+  <div class="msg" id="mmsg"></div>
+</div>
+
+<div class="card">
+  <h2>مستواك</h2>
+  <div class="sub" id="lvltxt"></div>
+  <div class="lvl"><div id="lvlbar"></div></div>
+</div>
+
+<div class="card">
+  <h2>الأسبوع ده 📆</h2>
+  <div class="sub" id="wsub"></div>
+  <div class="lvl"><div id="wbar"></div></div>
+  <div id="subj" style="margin-top:12px"></div>
+</div>
+
+<div class="card">
+  <h2>آخر ٧ أيام</h2>
+  <div class="bars" id="bars"></div>
+</div>
+
+<div class="card">
+  <h2>أوسمتك 🏅</h2>
+  <div class="badges" id="badges"></div>
+</div>
+
+<div class="card">
+  <h2>مكافأتي 🎁</h2>
+  <div class="sub">اكتب حاجة هتعملها لنفسك لو خلصت اليوم كله (فيلم، أكلة، لعب..)</div>
+  <input type="text" id="reward" placeholder="مثلاً: ساعة بلايستيشن">
+</div>
+
+<div class="card set">
+  <h2>التنبيهات 🔔</h2>
+  <button id="bnotif" class="pri">فعّل التنبيهات</button>
+  <button id="bsound">🔊 الصوت شغال</button>
+  <button id="bics">📅 حط المواعيد في تقويم الموبايل (٧ أيام)</button>
+  <div class="hint">التنبيهات بتشتغل والصفحة مفتوحة أو متثبتة. التقويم هو اللي بيرن لوحده حتى لو الصفحة مقفولة. تقدر كمان تضغط ⋮ في كروم وتختار "إضافة إلى الشاشة الرئيسية".</div>
+</div>
+
+<div id="cel" style="display:none;position:fixed;inset:0;z-index:20;background:rgba(20,18,43,.96);align-items:center;justify-content:center;text-align:center;padding:24px"><div><div style="font-size:84px">🏆</div><h1 style="font-size:30px;margin:10px 0">خلّصت اليوم كله!</h1><p id="celt" style="color:#a9a5d6;font-size:17px;margin-bottom:18px"></p><button class="pri" id="celx">تمام 💛</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+var TZ='Africa/Cairo';
+var DAYN=['الأحد','الاثنين','التلات','الأربع','الخميس','الجمعة','السبت'];
+var MONTH=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var A=[
+ {id:'study',t:'14:00',d:240,e:'📚',n:'مذاكرة الكلية',s:'من ٢ لحد ٦ تقريباً'},
+ {id:'prog',t:'19:00',d:60,e:'💻',n:'ساعة برمجة',s:'تعلّم برمجة'},
+ {id:'code',t:'20:30',d:60,e:'⚡',n:'شغل أكواد',s:'يلا نشتغل أكواد'},
+ {id:'stage',t:'21:30',d:60,e:'🎭',n:'ساعة مسرح',s:''},
+ {id:'eng',t:'23:00',d:60,e:'🗣️',n:'ساعة إنجليزي',s:''}
+];
+var B=[
+ {id:'study',t:'19:30',d:120,e:'📚',n:'مذاكرة',s:'ساعة ونص لساعتين'},
+ {id:'prog',t:'22:00',d:60,e:'💻',n:'ساعة برمجة',s:''},
+ {id:'stage',t:'23:30',d:60,e:'🎭',n:'مسرح وإنجليزي مع بعض',s:'ساعة'}
+];
+function planFor(dow){ return (dow===3||dow===4||dow===5)?A:B; }
+
+var QUOTES=[['﴿وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ﴾','النجم ٣٩'],['﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا﴾','الشرح ٥'],['﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾','طه ١١٤'],['﴿فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى اللَّهِ﴾','آل عمران ١٥٩'],['﴿إِنَّا لَا نُضِيعُ أَجْرَ مَنْ أَحْسَنَ عَمَلًا﴾','الكهف ٣٠'],['أحب الأعمال إلى الله أدومها وإن قل','حديث شريف'],['اللي بيعمل شوية كل يوم بيسبق اللي بيعمل كتير مرة','حكمة'],['الانضباط هو الجسر بين الهدف والإنجاز','حكمة'],['ابدأ من حيث أنت، بما عندك، دلوقتي','حكمة'],['التعب ساعة، والفخر طول العمر','حكمة']];
+var SUBJ=[['study','📚 مذاكرة'],['prog','💻 برمجة'],['stage','🎭 مسرح'],['eng','🗣️ إنجليزي']];
+var MOTI=['يلا يا بطل، خطوة واحدة وبس 💪','اللي بيبدأ بيخلّص نص الشغل 🔥','كل صح بتعمله بيقرّبك من اللي عايزه ⭐','شاطر! كمّل ولا تقف 🚀','النهارده بتبني نسخة أحسن منك 🧠','مش لازم تكون مثالي، لازم تبدأ بس 👊','ركّز ساعة واحدة وبعدها ارتاح، وعد ⏱️','أنت أقوى من الكسل 😎','حلو أوي! دي علامة صح تستاهل 🎉','كل يوم بيعدّي بتتعلم فيه حاجة جديدة ✨','ثبات صغير كل يوم أحسن من حماس يوم واحد 📈','فاكر ليه بدأت؟ كمّل عشانه ❤️','تحفة! الأسطورة بيتعمل كده 🏆'];
+var TIRED=['عادي تكون تعبان. ابدأ ٥ دقايق بس، ولو عايز توقف بعدها وقّف. غالباً هتكمّل 🙂','مفيش مشكلة. اختار أصغر مهمة النهارده وخلّصها، ده كفاية يبدّل مزاجك 💛','خد نفس، اشرب مية، وابدأ بمهمة واحدة. أنا معاك 🤝'];
+var NORM=['تمام. ابدأ بأول مهمة وخلّي الباقي يمشي معاك 👍','يوم عادي بيتحوّل لحلو لو علّمت أول صح ✔️'];
+var GOOD=['جامد! استغل الطاقة دي في أصعب مهمة الأول 🔥','يلا نكسر اليوم! 🚀'];
+var LEVELS=[[0,'مبتدئ 🌱'],[60,'شاطر 💡'],[160,'مجتهد 📘'],[320,'محترف ⚙️'],[560,'وحش المذاكرة 🦁'],[900,'أسطورة 👑']];
+var BADGES=[
+ ['🌱','أول علامة صح',function(s){return s.total>=1}],
+ ['⏱️','أول تايمر تركيز',function(s){return s.focus>=1}],
+ ['🏆','يوم كامل',function(s){return s.fullDays>=1}],
+ ['🔥','٣ أيام ورا بعض',function(s){return s.best>=3}],
+ ['🧠','١٠ مهام اتعملت',function(s){return s.total>=10}],
+ ['🌙','خلّصت بالليل',function(s){return s.night>=1}],
+ ['🚀','أسبوع كامل',function(s){return s.best>=7}],
+ ['💎','٣٠ مهمة',function(s){return s.total>=30}]
+];
+var KEY='plan.v1';
+var S={done:{},mood:{},reward:'',sound:true,focus:0,focusMin:0,night:0,timer:null,notified:{},shift:{}};
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);for(var k in o)S[k]=o[k];}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+load();
+
+function cairo(d){
+  d=d||new Date();
+  var p={};new Intl.DateTimeFormat('en-GB',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,weekday:'short'}).formatToParts(d).forEach(function(x){p[x.type]=x.value});
+  var hh=+p.hour%24;
+  var dk=p.year+'-'+p.month+'-'+p.day;
+  var dow=new Date(Date.UTC(+p.year,+p.month-1,+p.day)).getUTCDay();
+  return {key:dk,y:+p.year,m:+p.month,d:+p.day,hh:hh,mm:+p.minute,ss:+p.second,min:hh*60+ +p.minute,dow:dow};
+}
+function addDays(key,n){var a=key.split('-');var d=new Date(Date.UTC(+a[0],+a[1]-1,+a[2]+n));return d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2);}
+function dowOf(key){var a=key.split('-');return new Date(Date.UTC(+a[0],+a[1]-1,+a[2])).getUTCDay();}
+function mins(t){var a=t.split(':');return +a[0]*60+ +a[1];}
+var AR='٠١٢٣٤٥٦٧٨٩';
+function ar(n){return String(n).replace(/\d/g,function(d){return AR[d]});}
+function t12(t){var m=mins(t),h=Math.floor(m/60),mm=m%60;var s=h>=12?'م':'ص';var h2=h%12||12;return ar(h2+':'+('0'+mm).slice(-2))+' '+s;}
+function hm(m){m=Math.max(0,Math.min(1439,m));return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2);}
+function planKey(key){var sh=(S.shift&&S.shift[key])||{};return planFor(dowOf(key)).map(function(i){var o=sh[i.id]||0;if(!o)return i;var c={};for(var k in i)c[k]=i[k];c.t=hm(mins(i.t)+o);c.moved=o;return c;}).sort(function(a,b){return mins(a.t)-mins(b.t)});}
+function postpone(key,id){var base=planFor(dowOf(key)).filter(function(i){return i.id===id})[0];if(!base)return;S.shift=S.shift||{};S.shift[key]=S.shift[key]||{};var cur=S.shift[key][id]||0;if(mins(base.t)+cur+60>1439){toast('مفيش وقت النهارده، سيبها لبكرة 🙂');return;}S.shift[key][id]=cur+60;save();toast('اتأجلت ساعة ⏭️ بس متنساهاش');render();}
+function isDone(key,id){return !!(S.done[key]&&S.done[key][id]);}
+function dayStats(key){var p=planKey(key),c=0;p.forEach(function(i){if(isDone(key,i.id))c++});return {n:p.length,c:c,pct:p.length?Math.round(c/p.length*100):0};}
+function qualifies(key){var s=dayStats(key);return s.c>=2||s.pct>=60;}
+function stats(){
+  var tot=0,full=0,night=0,keys=Object.keys(S.done);
+  keys.forEach(function(k){var p=planKey(k);var c=0;p.forEach(function(i){if(isDone(k,i.id)){c++;tot++;if(mins(i.t)>=22*60)night++;}});if(c===p.length&&p.length)full++;});
+  var now=cairo();var k=now.key;if(!qualifies(k))k=addDays(k,-1);var st=0;while(qualifies(k)){st++;k=addDays(k,-1);if(st>400)break;}
+  var best=0,run=0;keys.sort().forEach(function(x){});
+  var all=keys.sort();if(all.length){var cur=all[0],end=now.key;var guard=0;while(cur<=end&&guard++<800){if(qualifies(cur)){run++;if(run>best)best=run;}else run=0;cur=addDays(cur,1);}}
+  var xp=tot*10+full*25+S.focus*5;
+  return {total:tot,fullDays:full,night:night,streak:st,best:Math.max(best,st),xp:xp,focus:S.focus};
+}
+
+var sel=cairo().key;
+var $=function(id){return document.getElementById(id)};
+
+function toast(m){var t=$('toast');t.textContent=m;t.className='toast show';clearTimeout(toast.h);toast.h=setTimeout(function(){t.className='toast'},2800);}
+function beep(){if(!S.sound)return;try{var c=new (window.AudioContext||window.webkitAudioContext)();[523.25,659.25,783.99].forEach(function(f,i){var os=c.createOscillator(),g=c.createGain(),t=c.currentTime+i*.28;os.type='sine';os.frequency.value=f;os.connect(g);g.connect(c.destination);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);os.start(t);os.stop(t+1.2);});}catch(e){}}
+function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+
+function confetti(){
+  var c=$('cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  var ps=[];for(var i=0;i<120;i++)ps.push({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:4+Math.random()*5,c:['#ffd23f','#3ddc97','#8b7bff','#ff6b6b','#fff'][i%5],a:Math.random()*6});
+  var f=0;(function loop(){x.clearRect(0,0,c.width,c.height);ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.a+=.15;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore();});if(++f<150)requestAnimationFrame(loop);else x.clearRect(0,0,c.width,c.height);})();
+}
+
+function levelOf(xp){var i=0;for(var j=0;j<LEVELS.length;j++)if(xp>=LEVELS[j][0])i=j;var nx=LEVELS[i+1];return {name:LEVELS[i][1],i:i,cur:LEVELS[i][0],next:nx?nx[0]:null};}
+
+function toggle(key,id){
+  var p=planKey(key),it=p.filter(function(i){return i.id===id})[0];if(!it)return;
+  S.done[key]=S.done[key]||{};
+  if(S.done[key][id]){delete S.done[key][id];save();render();return;}
+  S.done[key][id]=Date.now();
+  var before=dayStats(key);save();
+  vib(40);
+  if(before.c===before.n){confetti();beep();$('celt').textContent=S.reward?'مكافأتك: '+S.reward+' 🎁':'أنت أسطورة. ارتاح، تستاهل 💛';$('cel').style.display='flex';vib([80,60,80,60,160]);}
+  else toast(pick(MOTI));
+  render();
+}
+
+function render(){
+  var now=cairo(),st=stats();
+  var hr=now.hh;var g=hr<5?'لسه صاحي يا بطل 🌙':hr<12?'صباح الخير يا بطل ☀️':hr<18?'أهلاً يا بطل 👋':'مساء الخير يا بطل 🌆';
+  $('hi').textContent=g;
+  $('sub').textContent=DAYN[now.dow]+' '+ar(now.d)+' '+MONTH[now.m-1];
+  $('streak').textContent=ar(st.streak);$('xp').textContent=ar(st.xp);
+  var lv=levelOf(st.xp);
+  $('lvltxt').textContent=lv.name+' • '+ar(st.xp)+' نقطة'+(lv.next?' • فاضل '+ar(lv.next-st.xp)+' للمستوى اللي بعده':' • أعلى مستوى!');
+  $('lvlbar').style.width=(lv.next?Math.round((st.xp-lv.cur)/(lv.next-lv.cur)*100):100)+'%';
+
+  // days strip
+  var ds='';for(var o=-2;o<=7;o++){var k=addDays(now.key,o),d=k.split('-');var s=dayStats(k);
+    ds+='<div class="day'+(k===sel?' sel':'')+(k===now.key?' today':'')+'" data-k="'+k+'">'+DAYN[dowOf(k)].slice(0,6)+'<b>'+ar(+d[2])+'</b><i>'+(s.c===s.n&&s.n?'✅':(s.c?ar(s.c)+'/'+ar(s.n):''))+'</i></div>';}
+  $('days').innerHTML=ds;
+
+  // now card
+  renderNow(now);
+
+  // selected day
+  var p=planKey(sel),s2=dayStats(sel),isT=sel===now.key,isPast=sel<now.key;
+  var parts=sel.split('-');
+  $('dtitle').textContent=(isT?'النهارده':DAYN[dowOf(sel)])+' • '+ar(+parts[2])+' '+MONTH[+parts[1]-1];
+  $('dsub').textContent=ar(s2.c)+' من '+ar(s2.n)+' خلصوا';
+  $('rg').style.strokeDashoffset=String(264-264*s2.pct/100);$('rt').textContent=ar(s2.pct)+'٪';
+  var h='';var cur=curItem(now);
+  p.forEach(function(i){
+    var ok=isDone(sel,i.id),start=mins(i.t),end=start+i.d;
+    var miss=!ok&&(isPast||(isT&&now.min>=end));
+    var isCur=isT&&cur&&cur.id===i.id&&!ok;
+    var tag=ok?'':miss?'<span class="tag m">فاتت</span>':isCur?'<span class="tag c">دلوقتي</span>':'';
+    h+='<div class="item'+(ok?' ok':'')+(miss?' miss':'')+(isCur?' cur':'')+'"><div class="em">'+i.e+'</div><div style="flex:1;min-width:0"><div class="t">'+i.n+tag+'</div><div class="tm">'+t12(i.t)+(i.s?' • '+i.s:'')+(i.moved?' • اتأجلت':'')+'</div></div>'+(ok?'':'<div class="mini"><button data-tmi="'+i.id+'" aria-label="تايمر">⏱️</button><button data-pp="'+i.id+'" aria-label="مش قادر دلوقتي">⏭️</button></div>')+'<button class="chk" data-id="'+i.id+'" aria-label="علّم صح">✔</button></div>';
+  });
+  $('list').innerHTML=h;
+
+  // quote
+  var qi=(now.y*400+now.m*31+now.d)%QUOTES.length;$('quote').innerHTML='<div style="font-size:19px;font-weight:800;line-height:1.8">'+QUOTES[qi][0]+'</div><div class="sub">'+QUOTES[qi][1]+'</div>';
+  // week (Sat..Fri)
+  var back=(now.dow+1)%7,ws=addDays(now.key,-back),tot=0,dn=0,sm={study:0,prog:0,stage:0,eng:0};
+  for(var w=0;w<7;w++){var kk=ws;kk=addDays(ws,w);planKey(kk).forEach(function(it){tot++;if(isDone(kk,it.id)){dn++;var base=it.id;var hrs=it.d/60;if(base==='code')base='prog';if(it.n.indexOf('مسرح وإنجليزي')>=0){sm.stage+=hrs/2;sm.eng+=hrs/2;}else if(base==='eng')sm.eng+=hrs;else sm[base]=(sm[base]||0)+hrs;}});}
+  $('wsub').textContent=ar(dn)+' من '+ar(tot)+' مهمة الأسبوع ده';$('wbar').style.width=(tot?Math.round(dn/tot*100):0)+'%';
+  var sh='';SUBJ.forEach(function(x){var v=Math.round(sm[x[0]]*10)/10;sh+='<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #3b3779"><span>'+x[1]+'</span><b>'+ar(String(v).replace('.','٫'))+' ساعة</b></div>';});$('subj').innerHTML=sh;
+  // mood
+  var mm=S.mood[now.key];[].forEach.call($('moods').children,function(b){b.className=b.dataset.m===mm?'sel':'';});
+  $('mmsg').textContent=mm==='t'?pick(TIRED):mm==='g'?pick(GOOD):mm==='n'?pick(NORM):'اختار وأنا أقولك أبدأ منين';
+
+  // bars
+  var b='';for(var q=-6;q<=0;q++){var k2=addDays(now.key,q),ss=dayStats(k2);b+='<div class="bar'+(q===0?' t':'')+'"><div style="height:'+Math.max(4,ss.pct)+'px"></div>'+DAYN[dowOf(k2)].slice(0,3)+'</div>';}
+  $('bars').innerHTML=b;
+  // badges
+  var bh='';BADGES.forEach(function(x){var on=x[2](st);bh+='<div class="bd'+(on?' on':'')+'">'+x[0]+'<b>'+x[1]+'</b></div>';});
+  $('badges').innerHTML=bh;
+  $('reward').value=S.reward||'';
+  $('bsound').textContent=S.sound?'🔊 الصوت شغال':'🔇 الصوت مقفول';
+  updateNotifBtn();
+}
+
+function curItem(now){
+  var p=planKey(now.key),c=null;
+  p.forEach(function(i){if(!c&&!isDone(now.key,i.id)&&now.min>=mins(i.t))c=i;});
+  return c;
+}
+function nextItem(now){var p=planKey(now.key),n=null;p.forEach(function(i){if(!n&&!isDone(now.key,i.id)&&mins(i.t)>now.min)n=i;});return n;}
+function fmtCd(sec){var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return (h?ar(h)+' س ':'')+ar(m)+' د'+(h?'':' '+ar(s)+' ث');}
+function mmss(sec){var m=Math.floor(sec/60),s=sec%60;return ('0'+m).slice(-2)+':'+('0'+s).slice(-2);}
+
+function renderNow(now){
+  var el=$('now');
+  if(S.timer&&S.timer.end>Date.now()){
+    var left=Math.round((S.timer.end-Date.now())/1000);
+    el.className='card now';
+    el.innerHTML='<div class="lbl">وضع التركيز 🎯</div><div class="big">'+S.timer.name+'</div><div class="timer" id="tmr">'+mmss(left)+'</div><div class="btns"><button class="pri" id="bdone">خلّصت ✔</button><button class="ghost" id="bstop">وقّف التايمر</button></div>';
+    return;
+  }
+  var c=curItem(now),n=nextItem(now),st=dayStats(now.key);
+  if(st.c===st.n){el.className='card now done';el.innerHTML='<div class="lbl">النهارده</div><div class="big">🏆 خلّصت كل حاجة!</div><div class="cd">'+(S.reward?'مكافأتك: '+S.reward+' 🎁':'ارتاح، تستاهل. وبكرة نكمل 💛')+'</div>';return;}
+  el.className='card now';
+  if(c){
+    var over=now.min-(mins(c.t)+c.d);
+    el.innerHTML='<div class="lbl">دورك دلوقتي ⏰</div><div class="big">'+c.e+' '+c.n+'</div><div class="cd">ميعادها كان '+t12(c.t)+(over>0?' • اتأخرت، بس لسه ينفع تبدأ ٥ دقايق':' • ابدأ من غير تفكير كتير')+'</div><div class="btns"><button class="pri" data-tm="25">ابدأ تايمر ٢٥ دقيقة</button><button class="ghost" data-tm="5">٥ دقايق بس</button><button class="ghost" data-id="'+c.id+'" id="bfin">خلّصتها ✔</button></div>';
+  }else if(n){
+    var sec=(mins(n.t)-now.min)*60-now.ss;
+    el.innerHTML='<div class="lbl">الجاي ⏳</div><div class="big">'+n.e+' '+n.n+'</div><div class="cd">الساعة '+t12(n.t)+' • فاضل <b id="cd">'+fmtCd(sec)+'</b></div><div class="btns"><button class="ghost" data-early="'+n.id+'">ابدأ بدري 🚀</button></div>';
+  }else{
+    el.innerHTML='<div class="lbl">النهارده</div><div class="big">مفيش حاجة تانية في الجدول</div><div class="cd">بكرة يوم جديد 🌙</div>';
+  }
+}
+
+function startTimer(minutes){
+  var now=cairo(),c=curItem(now)||nextItem(now);
+  S.timer={end:Date.now()+minutes*60000,name:c?c.e+' '+c.n:'تركيز',id:c?c.id:null,min:minutes,key:now.key};save();render();
+}
+function startTimerFor(key,id){var i=planKey(key).filter(function(x){return x.id===id})[0];if(!i)return;S.timer={end:Date.now()+(i.d>=120?45:25)*60000,name:i.e+' '+i.n,id:i.id,min:(i.d>=120?45:25),key:key};save();render();toast('بدأ التايمر. ركّز 🎯');}
+function timerEnd(){
+  var t=S.timer;S.timer=null;if(!t)return;S.focus=(S.focus||0)+1;S.focusMin=(S.focusMin||0)+t.min;save();
+  beep();vib([200,100,200]);confetti();toast('⏱️ التايمر خلص! لو خلّصت علّم صح');notify('خلص التايمر ⏱️','لو خلّصت المهمة علّم صح ✔️');render();
+}
+
+// notifications
+function notify(title,body){
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  try{
+    if(navigator.serviceWorker&&navigator.serviceWorker.ready){navigator.serviceWorker.ready.then(function(r){r.showNotification(title,{body:body,icon:'icon-192.png',badge:'icon-192.png',vibrate:[200,100,200],tag:'plan-'+title,dir:'rtl',lang:'ar'});}).catch(function(){try{new Notification(title,{body:body})}catch(e){}});}
+    else new Notification(title,{body:body});
+  }catch(e){}
+}
+function updateNotifBtn(){
+  var b=$('bnotif');
+  if(!('Notification' in window)){b.textContent='المتصفح مش بيدعم التنبيهات';b.disabled=true;return;}
+  if(Notification.permission==='granted'){b.textContent='✅ التنبيهات شغالة';b.className='';}
+  else if(Notification.permission==='denied'){b.textContent='التنبيهات مقفولة من إعدادات المتصفح';b.className='';}
+  else b.className='pri';
+}
+var origTitle=document.title;
+function tick(){
+  var now=cairo();
+  if(S.timer){if(S.timer.end<=Date.now()){timerEnd();}else{var e=$('tmr');if(e)e.textContent=mmss(Math.round((S.timer.end-Date.now())/1000));}}
+  var cd=$('cd'),n=nextItem(now);if(cd&&n)cd.textContent=fmtCd((mins(n.t)-now.min)*60-now.ss);
+  // reminders (page open)
+  var p=planKey(now.key);
+  S.notified=S.notified||{};
+  Object.keys(S.notified).forEach(function(k){if(k.indexOf(now.key)!==0)delete S.notified[k];});
+  var overdue=0;
+  p.forEach(function(i){
+    if(isDone(now.key,i.id))return;
+    var st=mins(i.t),en=st+i.d;
+    if(now.min>=st&&now.min<en)overdue++;
+    var k0=now.key+i.id+'s';
+    if(now.min>=st&&now.min<st+5&&!S.notified[k0]){S.notified[k0]=1;save();beep();vib([150,80,150]);toast('⏰ وقت: '+i.n);notify('⏰ وقت '+i.n,'يلا ابدأ، ٥ دقايق بس وهتكمّل');render();}
+    var nag=Math.floor((now.min-st)/20);
+    var k1=now.key+i.id+'n'+nag;
+    if(now.min>=st+20&&now.min<en&&nag>=1&&!S.notified[k1]){S.notified[k1]=1;save();beep();toast('لسه مبدأتش '+i.n+'؟ ابدأ دلوقتي 👊');notify('لسه '+i.n+' مستنيّاك','علّم صح لما تخلّص ✔️');}
+  });
+  document.title=overdue?'('+ar(overdue)+') ⏰ دورك دلوقتي':origTitle;
+  if(tick.lastMin!==now.min){tick.lastMin=now.min;render();}
+}
+
+// ics
+function ics(){
+  var now=cairo(),lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//plan//AR//','CALSCALE:GREGORIAN'];
+  function f(k,m){var a=k.split('-');var hh=Math.floor(m/60),mm=m%60;var dd=new Date(Date.UTC(+a[0],+a[1]-1,+a[2],hh,mm));return dd.getUTCFullYear()+('0'+(dd.getUTCMonth()+1)).slice(-2)+('0'+dd.getUTCDate()).slice(-2)+'T'+('0'+dd.getUTCHours()).slice(-2)+('0'+dd.getUTCMinutes()).slice(-2)+'00';}
+  for(var o=0;o<7;o++){var k=addDays(now.key,o);planKey(k).forEach(function(i){
+    var s=mins(i.t);
+    lines.push('BEGIN:VEVENT','UID:plan-'+k+'-'+i.id+'@plan','DTSTAMP:'+f(now.key,0)+'Z','DTSTART:'+f(k,s),'DTEND:'+f(k,s+i.d),'SUMMARY:'+i.e+' '+i.n,'DESCRIPTION:يلا ابدأ! ٥ دقايق بس وهتكمّل','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+i.n,'TRIGGER:PT0S','END:VALARM','END:VEVENT');
+  });}
+  lines.push('END:VCALENDAR');
+  var blob=new Blob([lines.join('\r\n')],{type:'text/calendar'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-plan.ics';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500);
+  toast('افتح الملف واختار تقويم جوجل 📅');
+}
+
+document.addEventListener('click',function(e){
+  var t=e.target.closest('button,.day');if(!t)return;
+  if(t.classList.contains('day')){sel=t.dataset.k;render();return;}
+  if(t.classList.contains('chk')){toggle(sel,t.dataset.id);return;}
+  if(t.id==='bfin'){toggle(cairo().key,t.dataset.id);return;}
+  if(t.dataset.pp){postpone(sel,t.dataset.pp);return;}
+  if(t.dataset.tmi){startTimerFor(sel,t.dataset.tmi);return;}
+  if(t.dataset.tm){startTimer(+t.dataset.tm);return;}
+  if(t.dataset.early){startTimer(25);return;}
+  if(t.id==='bdone'){var tm=S.timer;S.timer=null;if(tm){S.focus=(S.focus||0)+1;S.focusMin=(S.focusMin||0)+Math.max(1,Math.round((Date.now()-(tm.end-tm.min*60000))/60000));save();if(tm.id&&!isDone(tm.key,tm.id))toggle(tm.key,tm.id);else render();}return;}
+  if(t.id==='bstop'){S.timer=null;save();render();return;}
+  if(t.parentNode&&t.parentNode.id==='moods'){S.mood[cairo().key]=t.dataset.m;save();render();return;}
+  if(t.id==='bnotif'){if('Notification' in window)Notification.requestPermission().then(function(){updateNotifBtn();if(Notification.permission==='granted'){notify('التنبيهات شغالة ✅','هفكرك في مواعيدك');}});return;}
+  if(t.id==='bsound'){S.sound=!S.sound;save();render();if(S.sound)beep();return;}
+  if(t.id==='celx'){$('cel').style.display='none';return;}
+  if(t.id==='bics'){ics();return;}
+});
+$('reward').addEventListener('input',function(e){S.reward=e.target.value.slice(0,80);save();});
+document.addEventListener('visibilitychange',function(){if(!document.hidden){var now=cairo(),c=curItem(now);render();if(c)toast('دورك: '+c.n+' 👊');}});
+if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(function(){});}catch(e){}}
+render();setInterval(tick,1000);
+var c0=curItem(cairo());if(c0)setTimeout(function(){toast('دورك دلوقتي: '+c0.n+' 👊')},700);
+})();
+</script>
+</body>
+</html>
