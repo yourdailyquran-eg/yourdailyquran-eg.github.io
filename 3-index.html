@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="ydq-v" content="23"><script>(function(){try{var m=document.querySelector('meta[name="ydq-v"]');if(!m||sessionStorage.getItem("ydqv4"))return;fetch(location.pathname+"?v="+Date.now(),{cache:"reload"}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="ydq-v" content="(\d+)"/);if(x&&x[1]!==m.content){sessionStorage.setItem("ydqv4","1");location.reload()}}).catch(function(){})}catch(e){}})()</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ابدأ من الأول - وردك اليومي</title>
+<meta name="description" content="ورد قرآني قصير كل يوم، من أول البقرة. ابدأ من اليوم الأول واحفظ معنا يومًا بيوم.">
+<meta property="og:title" content="ابدأ من الأول - وردك اليومي"><meta property="og:description" content="ورد قرآني قصير كل يوم، من أول البقرة.">
+<meta name="theme-color" content="#0b0d12">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(circle at 50% 0,#1c1a12,#0b0d12 60%) #0b0d12;color:#e9e2d0;font-family:'Noto Kufi Arabic','Segoe UI',Tahoma,sans-serif;min-height:100vh}
+main{max-width:460px;margin:auto;padding:30px 18px 44px}
+.head{text-align:center}.bis{font-family:Amiri,serif;color:#c9a24b;font-size:22px;margin-bottom:10px}
+h1{font-family:Amiri,serif;font-size:42px;color:#e8c26a;line-height:1.3}
+h2{font-size:18px;font-weight:600;color:#fff;margin:4px 0 10px}
+.intro{font-size:14px;line-height:1.9;color:#b9b3a2}
+.rule{height:1px;background:linear-gradient(90deg,transparent,#c9a24b,transparent);margin:22px 0}
+ol{list-style:none;padding:0;display:grid;gap:12px}
+.item{display:flex;align-items:center;gap:12px;background:#14161d;border:1px solid #2b2a22;border-radius:16px;padding:14px}
+.item.live{border-color:#c9a24b}
+.num{flex:none;width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#e8c26a,#a67f2e);color:#0b0d12;font-weight:600;font-size:20px;display:flex;align-items:center;justify-content:center}
+.item:not(.live) .num{background:#2a2820;color:#c9a24b}
+.info{flex:1;min-width:0}.day{font-size:12px;color:#9a9484}
+.rng{font-family:Amiri,serif;font-size:23px;color:#f3ead2;margin-top:2px;white-space:nowrap}
+.note{font-size:12px;color:#c9a24b;margin-top:2px}
+.tag{display:inline-block;white-space:nowrap;font-size:10px;padding:2px 8px;border-radius:8px;margin-inline-start:6px;background:#2a2a2a;color:#aaa}
+.tag.live{background:#1f3a2b;color:#7fd6a0}.tag.tomorrow,.tag.tonight{background:#3a2f14;color:#e8c26a}
+.btn{flex:none;font-size:13px;font-weight:600;background:#c9a24b;color:#0b0d12;padding:12px 14px;border-radius:22px;text-decoration:none;white-space:nowrap}
+.btn.off{background:#22232a;color:#6f6a5c}
+.more{text-align:center;color:#6f6a5c;font-size:13px;margin-top:16px}
+.foot{text-align:center}.ayah{font-family:Amiri,serif;color:#c9a24b;font-size:19px}
+.socs{display:flex;justify-content:center;gap:14px;margin-top:16px}.soc{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,162,75,.45);color:#c9a24b;background:rgba(201,162,75,.06);-webkit-tap-highlight-color:transparent}.soc:active{background:rgba(201,162,75,.2)}.handle{font-size:12px;color:#8d8777;margin-top:6px}.handle a{color:inherit;text-decoration:none;direction:ltr;unicode-bidi:isolate}
+.jump{display:flex;gap:8px;margin:18px auto 0;max-width:320px}
+.jump input{flex:1;min-width:0;background:#14161d;border:1px solid #2b2a22;border-radius:22px;color:#f3ead2;font:inherit;font-size:15px;padding:11px 16px;text-align:center;outline:none}
+.jump input:focus{border-color:#c9a24b}.jump input::placeholder{color:#6f6a5c}
+.jump button{flex:none;border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:600;background:#c9a24b;color:#0b0d12;padding:11px 20px;border-radius:22px}
+.jmsg{font-size:12px;color:#c9a24b;min-height:18px;margin-top:8px;text-align:center}
+.item.flash{animation:fl 1.6s ease}@keyframes fl{0%,60%{box-shadow:0 0 0 2px #e8c26a,0 0 24px #c9a24b66}100%{box-shadow:none}}
+@media(max-width:359px){.item{gap:8px;padding:12px 10px}.num{width:38px;height:38px;font-size:17px}.btn{padding:10px}}
+.acts{flex:none;display:flex;flex-direction:column;gap:8px;align-items:stretch;text-align:center}
+.btn.rec{background:transparent;color:#e8c26a;border:1px solid #c9a24b;cursor:pointer;font:inherit;font-size:13px;font-weight:600;padding:11px 14px;border-radius:22px}
+.ov{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center;z-index:9}
+.ov.on{display:flex}
+.sheet{width:100%;max-width:460px;height:88vh;overflow:auto;background:#0f1117;border:1px solid #c9a24b;border-radius:22px 22px 0 0;padding:18px 16px 22px}
+.sh-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sh-top b{font-size:16px;color:#e8c26a;font-weight:600}.x{background:none;border:0;color:#9a9484;font-size:26px;cursor:pointer;line-height:1}
+.hint{font-size:12px;color:#9a9484;line-height:1.8;margin-bottom:10px}
+.txt{font-family:Amiri,serif;font-size:30px;line-height:2.3;color:#8d8777;text-align:justify;padding:6px 4px}
+.w{border-radius:6px;padding:0 2px;transition:.25s;color:transparent;border-bottom:2px solid #3a382c}
+.w.cur{background:#c9a24b22;border-bottom-color:#c9a24b;box-shadow:0 0 0 1px #c9a24b66}
+.w.unk{color:#ffb454;border-bottom-color:#ffb454}.w.ok{color:#5fe08e;border-bottom-color:transparent}.w.bad{color:#ff6b6b;background:#ff6b6b22;border-bottom-color:#ff6b6b}
+.mk{color:#c9a24b88;font-size:20px}.vn{color:#c9a24b;font-size:20px;margin:0 3px}
+.bar{display:flex;gap:10px;margin-top:12px;position:sticky;bottom:-22px;background:#0f1117;padding:10px 0 22px}
+.bar button{flex:1;border:0;cursor:pointer;font:inherit;font-size:14px;font-weight:600;padding:13px;border-radius:24px}
+#go{background:#c9a24b;color:#0b0d12}#go.live{background:#c0392b;color:#fff}
+#rs{background:#22232a;color:#e9e2d0}
+.st{font-size:13px;color:#c9a24b;text-align:center;min-height:20px;margin-top:10px;line-height:1.7}
+.sc{text-align:center;font-size:13px;color:#b9b3a2;margin-top:4px}
+</style></head><body><main>
+<header class="head"><div class="bis">بسم الله الرحمن الرحيم</div><h1>وردك اليومي</h1><h2>ابدأ من الأول</h2>
+<p class="intro">ورد قرآني قصير كل يوم، من أول البقرة. ابدأ من اليوم الأول واحفظ معنا يومًا بيوم.</p><form class="jump" id="jf" autocomplete="off"><input id="jn" type="text" inputmode="numeric" placeholder="اكتب رقم اليوم" aria-label="رقم اليوم"><button type="submit">روح لليوم</button></form><div class="jmsg" id="jm"></div></header>
+<div class="rule"></div>
+<ol>
+<li id="day-1" class="item live"><div class="num">١</div><div class="info"><div class="day">اليوم ١ <span class="tag live">متاح الآن</span></div><div class="rng">البقرة ١ - ٥</div></div><div class="acts"><a class="btn" href="https://www.instagram.com/yourdailyquran.ar/reel/DgKxmdUSELJ/" target="_blank" rel="noopener">شوف الريل</a><button class="btn rec" data-rec="1">سمّع الورد</button></div></li>
+<li id="day-2" class="item live"><div class="num">٢</div><div class="info"><div class="day">اليوم ٢ <span class="tag live">متاح الآن</span></div><div class="rng">البقرة ٦ - ١٠</div></div><div class="acts"><a class="btn" href="https://www.instagram.com/yourdailyquran.ar/reel/DgNZVDMSp46/" target="_blank" rel="noopener">شوف الريل</a><button class="btn rec" data-rec="2">سمّع الورد</button></div></li>
+<li id="day-3" class="item live"><div class="num">٣</div><div class="info"><div class="day">اليوم ٣ <span class="tag live">متاح الآن</span></div><div class="rng">البقرة ١١ - ١٤</div></div><div class="acts"><a class="btn" href="https://www.instagram.com/yourdailyquran.ar/reel/DgQSBwsSr2q/" target="_blank" rel="noopener">شوف الريل</a><button class="btn rec" data-rec="3">سمّع الورد</button></div></li>
+<li id="day-4" class="item live"><div class="num">٤</div><div class="info"><div class="day">اليوم ٤ <span class="tag live">متاح الآن</span></div><div class="rng">البقرة ١٥ - ١٨</div></div><div class="acts"><a class="btn" href="https://www.instagram.com/yourdailyquran.ar/reel/DgSv93YOFIv/" target="_blank" rel="noopener">شوف الريل</a><button class="btn rec" data-rec="4">سمّع الورد</button></div></li>
+<li id="day-5" class="item live"><div class="num">٥</div><div class="info"><div class="day">اليوم ٥ <span class="tag live">متاح الآن</span></div><div class="rng">البقرة ١٩ - ٢٠</div></div><div class="acts"><a class="btn" href="https://www.instagram.com/yourdailyquran.ar/reel/DgVpZNIyhBq/" target="_blank" rel="noopener">شوف الريل</a><button class="btn rec" data-rec="5">سمّع الورد</button></div></li>
+<li id="day-6" class="item live"><div class="num">٦</div><div class="info"><div class="day">اليوم ٦ <span class="tag live">متاح الآن</span></div><div class="rng">البقرة ٢١ - ٢٢</div></div><div class="acts"><a class="btn" href="https://www.instagram.com/yourdailyquran.ar/reel/DgYAhQHSSbC/" target="_blank" rel="noopener">شوف الريل</a><button class="btn rec" data-rec="6">سمّع الورد</button></div></li>
+<li id="day-7" class="item live"><div class="num">٧</div><div class="info"><div class="day">اليوم ٧ <span class="tag live">متاح الآن</span></div><div class="rng">البقرة ٢٣ - ٢٥</div></div><div class="acts"><a class="btn" href="https://www.instagram.com/yourdailyquran.ar/reel/DgaywPASAXx/" target="_blank" rel="noopener">شوف الريل</a><button class="btn rec" data-rec="7">سمّع الورد</button></div></li>
+<li id="day-9" class="item live"><div class="num">٩</div><div class="info"><div class="day">اليوم ٩ <span class="tag live">متاح الآن</span></div><div class="rng">البقرة ٢٨ - ٣٠</div></div><div class="acts"><a class="btn" href="https://www.instagram.com/yourdailyquran.ar/reel/Dgf0Ep0xkBc/" target="_blank" rel="noopener">شوف الريل</a><button class="btn rec" data-rec="9">سمّع الورد</button></div></li>
+<li id="day-10" class="item live"><div class="num">١٠</div><div class="info"><div class="day">اليوم ١٠ <span class="tag live">متاح الآن</span></div><div class="rng">البقرة ٣١ - ٣٣</div></div><div class="acts"><a class="btn" href="https://www.instagram.com/yourdailyquran.ar/reel/DgV0PI4u1vq" target="_blank" rel="noopener">شوف الريل</a><button class="btn rec" data-rec="10">سمّع الورد</button></div></li>
+<li id="day-8" class="item live"><div class="num">٨</div><div class="info"><div class="day">اليوم ٨ <span class="tag live">متاح الآن</span></div><div class="rng">البقرة ٢٦ - ٢٧</div></div><div class="acts"><a class="btn" href="https://www.instagram.com/yourdailyquran.ar/reel/DgdInCZtKUa/" target="_blank" rel="noopener">شوف الريل</a><button class="btn rec" data-rec="8">سمّع الورد</button></div></li>
+
+</ol>
+<p class="more">وتتحدّث الصفحة كل يوم بورد جديد</p>
+<div class="rule"></div>
+<footer class="foot"><div class="ayah">﴿ وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ ﴾</div><div class="socs"><a class="soc" href="https://www.youtube.com/@YourDailyQuranEG" target="_blank" rel="noopener" aria-label="يوتيوب"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-3.2.5-4.8s-.1-3.2-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg></a><a class="soc" href="https://www.tiktok.com/@yourdailyquran.eg" target="_blank" rel="noopener" aria-label="تيك توك"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.2v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .8.1V9.1a6.1 6.1 0 1 0 5.3 6.1V8.6a7.4 7.4 0 0 0 4.3 1.4V6.8A4.3 4.3 0 0 1 16.6 2z"/></svg></a><a class="soc" href="https://www.instagram.com/yourdailyquran.ar/" target="_blank" rel="noopener" aria-label="انستجرام"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.2-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a></div><div class="handle"><a href="https://www.instagram.com/yourdailyquran.ar/" target="_blank" rel="noopener">@yourdailyquran.ar</a></div></footer>
+</main>
+<div class="ov" id="ov"><div class="sheet"><div class="sh-top"><b id="st-t"></b><button class="x" id="cl" aria-label="إغلاق">×</button></div>
+<p class="hint">اضغط ابدأ وسمّع الآيات من حفظك. الكلام مخفي زي الريل. كل كلمة تقولها صح في مكانها بتظهر، والكلمة الغلط أو اللي مش في مكانها بتظهر بالأحمر وتتحسب غلطة. وتقدر تعيد من الأول في أي لحظة.</p>
+<div class="txt" id="tx"></div><div class="sc" id="sc"></div>
+<div class="bar"><button id="go">ابدأ التسميع</button><button id="rs">إعادة من الأول</button></div>
+<div class="st" id="ms"></div></div></div>
+<script>var VERSES={"1": {"ar": "١", "range": "البقرة ١ - ٥", "verses": [{"n": "١", "w": [["الٓمٓ", "الٓمٓ"]]}, {"n": "٢", "w": [["ذَٰلِكَ", "ذَٰلِكَ"], ["ٱلْكِتَٰبُ", "ٱلْكِتَٰبُ"], ["لَا", "لَا"], ["رَيْبَ", "رَيْبَ"], ["ۛ", "ۛ"], ["فِيهِ", "فِيهِ"], ["ۛ", "ۛ"], ["هُدًۭى", "هُدًۭى"], ["لِّلْمُتَّقِينَ", "لِّلْمُتَّقِينَ"]]}, {"n": "٣", "w": [["ٱلَّذِينَ", "ٱلَّذِينَ"], ["يُؤْمِنُونَ", "يُؤْمِنُونَ"], ["بِٱلْغَيْبِ", "بِٱلْغَيْبِ"], ["وَيُقِيمُونَ", "وَيُقِيمُونَ"], ["ٱلصَّلَوٰةَ", "ٱلصَّلَوٰةَ"], ["وَمِمَّا", "وَمِمَّا"], ["رَزَقْنَٰهُمْ", "رَزَقْنَٰهُمْ"], ["يُنفِقُونَ", "يُنفِقُونَ"]]}, {"n": "٤", "w": [["وَٱلَّذِينَ", "وَٱلَّذِينَ"], ["يُؤْمِنُونَ", "يُؤْمِنُونَ"], ["بِمَآ", "بِمَآ"], ["أُنزِلَ", "أُنزِلَ"], ["إِلَيْكَ", "إِلَيْكَ"], ["وَمَآ", "وَمَآ"], ["أُنزِلَ", "أُنزِلَ"], ["مِن", "مِن"], ["قَبْلِكَ", "قَبْلِكَ"], ["وَبِٱلْءَاخِرَةِ", "وَبِٱلْءَاخِرَةِ"], ["هُمْ", "هُمْ"], ["يُوقِنُونَ", "يُوقِنُونَ"]]}, {"n": "٥", "w": [["أُو۟لَٰٓئِكَ", "أُو۟لَٰٓئِكَ"], ["عَلَىٰ", "عَلَىٰ"], ["هُدًۭى", "هُدًۭى"], ["مِّن", "مِّن"], ["رَّبِّهِمْ", "رَّبِّهِمْ"], ["ۖ", "ۖ"], ["وَأُو۟لَٰٓئِكَ", "وَأُو۟لَٰٓئِكَ"], ["هُمُ", "هُمُ"], ["ٱلْمُفْلِحُونَ", "ٱلْمُفْلِحُونَ"]]}]}, "2": {"ar": "٢", "range": "البقرة ٦ - ١٠", "verses": [{"n": "٦", "w": [["إِنَّ", "إِنَّ"], ["ٱلَّذِينَ", "ٱلَّذِينَ"], ["كَفَرُوا۟", "كَفَرُوا۟"], ["سَوَآءٌ", "سَوَآءٌ"], ["عَلَيْهِمْ", "عَلَيْهِمْ"], ["ءَأَنذَرْتَهُمْ", "ءَأَنذَرْتَهُمْ"], ["أَمْ", "أَمْ"], ["لَمْ", "لَمْ"], ["تُنذِرْهُمْ", "تُنذِرْهُمْ"], ["لَا", "لَا"], ["يُؤْمِنُونَ", "يُؤْمِنُونَ"]]}, {"n": "٧", "w": [["خَتَمَ", "خَتَمَ"], ["ٱللَّهُ", "ٱللَّهُ"], ["عَلَىٰ", "عَلَىٰ"], ["قُلُوبِهِمْ", "قُلُوبِهِمْ"], ["وَعَلَىٰ", "وَعَلَىٰ"], ["سَمْعِهِمْ", "سَمْعِهِمْ"], ["ۖ", "ۖ"], ["وَعَلَىٰٓ", "وَعَلَىٰٓ"], ["أَبْصَٰرِهِمْ", "أَبْصَٰرِهِمْ"], ["غِشَٰوَةٌۭ", "غِشَٰوَةٌۭ"], ["ۖ", "ۖ"], ["وَلَهُمْ", "وَلَهُمْ"], ["عَذَابٌ", "عَذَابٌ"], ["عَظِيمٌۭ", "عَظِيمٌۭ"]]}, {"n": "٨", "w": [["وَمِنَ", "وَمِنَ"], ["ٱلنَّاسِ", "ٱلنَّاسِ"], ["مَن", "مَن"], ["يَقُولُ", "يَقُولُ"], ["ءَامَنَّا", "ءَامَنَّا"], ["بِٱللَّهِ", "بِٱللَّهِ"], ["وَبِٱلْيَوْمِ", "وَبِٱلْيَوْمِ"], ["ٱلْءَاخِرِ", "ٱلْءَاخِرِ"], ["وَمَا", "وَمَا"], ["هُم", "هُم"], ["بِمُؤْمِنِينَ", "بِمُؤْمِنِينَ"]]}, {"n": "٩", "w": [["يُخَٰدِعُونَ", "يُخَٰدِعُونَ"], ["ٱللَّهَ", "ٱللَّهَ"], ["وَٱلَّذِينَ", "وَٱلَّذِينَ"], ["ءَامَنُوا۟", "ءَامَنُوا۟"], ["وَمَا", "وَمَا"], ["يَخْدَعُونَ", "يَخْدَعُونَ"], ["إِلَّآ", "إِلَّآ"], ["أَنفُسَهُمْ", "أَنفُسَهُمْ"], ["وَمَا", "وَمَا"], ["يَشْعُرُونَ", "يَشْعُرُونَ"]]}, {"n": "١٠", "w": [["فِى", "فِى"], ["قُلُوبِهِم", "قُلُوبِهِم"], ["مَّرَضٌۭ", "مَّرَضٌۭ"], ["فَزَادَهُمُ", "فَزَادَهُمُ"], ["ٱللَّهُ", "ٱللَّهُ"], ["مَرَضًۭا", "مَرَضًۭا"], ["ۖ", "ۖ"], ["وَلَهُمْ", "وَلَهُمْ"], ["عَذَابٌ", "عَذَابٌ"], ["أَلِيمٌۢ", "أَلِيمٌۢ"], ["بِمَا", "بِمَا"], ["كَانُوا۟", "كَانُوا۟"], ["يَكْذِبُونَ", "يَكْذِبُونَ"]]}]}, "3": {"ar": "٣", "range": "البقرة ١١ - ١٤", "verses": [{"n": "١١", "w": [["وَإِذَا", "وَإِذَا"], ["قِيلَ", "قِيلَ"], ["لَهُمْ", "لَهُمْ"], ["لَا", "لَا"], ["تُفْسِدُوا۟", "تُفْسِدُوا۟"], ["فِى", "فِى"], ["ٱلْأَرْضِ", "ٱلْأَرْضِ"], ["قَالُوٓا۟", "قَالُوٓا۟"], ["إِنَّمَا", "إِنَّمَا"], ["نَحْنُ", "نَحْنُ"], ["مُصْلِحُونَ", "مُصْلِحُونَ"]]}, {"n": "١٢", "w": [["أَلَآ", "أَلَآ"], ["إِنَّهُمْ", "إِنَّهُمْ"], ["هُمُ", "هُمُ"], ["ٱلْمُفْسِدُونَ", "ٱلْمُفْسِدُونَ"], ["وَلَٰكِن", "وَلَٰكِن"], ["لَّا", "لَّا"], ["يَشْعُرُونَ", "يَشْعُرُونَ"]]}, {"n": "١٣", "w": [["وَإِذَا", "وَإِذَا"], ["قِيلَ", "قِيلَ"], ["لَهُمْ", "لَهُمْ"], ["ءَامِنُوا۟", "ءَامِنُوا۟"], ["كَمَآ", "كَمَآ"], ["ءَامَنَ", "ءَامَنَ"], ["ٱلنَّاسُ", "ٱلنَّاسُ"], ["قَالُوٓا۟", "قَالُوٓا۟"], ["أَنُؤْمِنُ", "أَنُؤْمِنُ"], ["كَمَآ", "كَمَآ"], ["ءَامَنَ", "ءَامَنَ"], ["ٱلسُّفَهَآءُ", "ٱلسُّفَهَآءُ"], ["ۗ", "ۗ"], ["أَلَآ", "أَلَآ"], ["إِنَّهُمْ", "إِنَّهُمْ"], ["هُمُ", "هُمُ"], ["ٱلسُّفَهَآءُ", "ٱلسُّفَهَآءُ"], ["وَلَٰكِن", "وَلَٰكِن"], ["لَّا", "لَّا"], ["يَعْلَمُونَ", "يَعْلَمُونَ"]]}, {"n": "١٤", "w": [["وَإِذَا", "وَإِذَا"], ["لَقُوا۟", "لَقُوا۟"], ["ٱلَّذِينَ", "ٱلَّذِينَ"], ["ءَامَنُوا۟", "ءَامَنُوا۟"], ["قَالُوٓا۟", "قَالُوٓا۟"], ["ءَامَنَّا", "ءَامَنَّا"], ["وَإِذَا", "وَإِذَا"], ["خَلَوْا۟", "خَلَوْا۟"], ["إِلَىٰ", "إِلَىٰ"], ["شَيَٰطِينِهِمْ", "شَيَٰطِينِهِمْ"], ["قَالُوٓا۟", "قَالُوٓا۟"], ["إِنَّا", "إِنَّا"], ["مَعَكُمْ", "مَعَكُمْ"], ["إِنَّمَا", "إِنَّمَا"], ["نَحْنُ", "نَحْنُ"], ["مُسْتَهْزِءُونَ", "مُسْتَهْزِءُونَ"]]}]}, "4": {"ar": "٤", "range": "البقرة ١٥ - ١٨", "verses": [{"n": "١٥", "w": [["ٱللَّهُ", "ٱللَّهُ"], ["يَسْتَهْزِئُ", "يَسْتَهْزِئُ"], ["بِهِمْ", "بِهِمْ"], ["وَيَمُدُّهُمْ", "وَيَمُدُّهُمْ"], ["فِى", "فِى"], ["طُغْيَٰنِهِمْ", "طُغْيَٰنِهِمْ"], ["يَعْمَهُونَ", "يَعْمَهُونَ"]]}, {"n": "١٦", "w": [["أُو۟لَٰٓئِكَ", "أُو۟لَٰٓئِكَ"], ["ٱلَّذِينَ", "ٱلَّذِينَ"], ["ٱشْتَرَوُا۟", "ٱشْتَرَوُا۟"], ["ٱلضَّلَٰلَةَ", "ٱلضَّلَٰلَةَ"], ["بِٱلْهُدَىٰ", "بِٱلْهُدَىٰ"], ["فَمَا", "فَمَا"], ["رَبِحَت", "رَبِحَت"], ["تِّجَٰرَتُهُمْ", "تِّجَٰرَتُهُمْ"], ["وَمَا", "وَمَا"], ["كَانُوا۟", "كَانُوا۟"], ["مُهْتَدِينَ", "مُهْتَدِينَ"]]}, {"n": "١٧", "w": [["مَثَلُهُمْ", "مَثَلُهُمْ"], ["كَمَثَلِ", "كَمَثَلِ"], ["ٱلَّذِى", "ٱلَّذِى"], ["ٱسْتَوْقَدَ", "ٱسْتَوْقَدَ"], ["نَارًۭا", "نَارًۭا"], ["فَلَمَّآ", "فَلَمَّآ"], ["أَضَآءَتْ", "أَضَآءَتْ"], ["مَا", "مَا"], ["حَوْلَهُۥ", "حَوْلَهُۥ"], ["ذَهَبَ", "ذَهَبَ"], ["ٱللَّهُ", "ٱللَّهُ"], ["بِنُورِهِمْ", "بِنُورِهِمْ"], ["وَتَرَكَهُمْ", "وَتَرَكَهُمْ"], ["فِى", "فِى"], ["ظُلُمَٰتٍۢ", "ظُلُمَٰتٍۢ"], ["لَّا", "لَّا"], ["يُبْصِرُونَ", "يُبْصِرُونَ"]]}, {"n": "١٨", "w": [["صُمٌّۢ", "صُمٌّۢ"], ["بُكْمٌ", "بُكْمٌ"], ["عُمْىٌۭ", "عُمْىٌۭ"], ["فَهُمْ", "فَهُمْ"], ["لَا", "لَا"], ["يَرْجِعُونَ", "يَرْجِعُونَ"]]}]}, "5": {"ar": "٥", "range": "البقرة ١٩ - ٢٠", "verses": [{"n": "١٩", "w": [["أَوْ", "أَوْ"], ["كَصَيِّبٍۢ", "كَصَيِّبٍۢ"], ["مِّنَ", "مِّنَ"], ["ٱلسَّمَآءِ", "ٱلسَّمَآءِ"], ["فِيهِ", "فِيهِ"], ["ظُلُمَٰتٌۭ", "ظُلُمَٰتٌۭ"], ["وَرَعْدٌۭ", "وَرَعْدٌۭ"], ["وَبَرْقٌۭ", "وَبَرْقٌۭ"], ["يَجْعَلُونَ", "يَجْعَلُونَ"], ["أَصَٰبِعَهُمْ", "أَصَٰبِعَهُمْ"], ["فِىٓ", "فِىٓ"], ["ءَاذَانِهِم", "ءَاذَانِهِم"], ["مِّنَ", "مِّنَ"], ["ٱلصَّوَٰعِقِ", "ٱلصَّوَٰعِقِ"], ["حَذَرَ", "حَذَرَ"], ["ٱلْمَوْتِ", "ٱلْمَوْتِ"], ["ۚ", "ۚ"], ["وَٱللَّهُ", "وَٱللَّهُ"], ["مُحِيطٌۢ", "مُحِيطٌۢ"], ["بِٱلْكَٰفِرِينَ", "بِٱلْكَٰفِرِينَ"]]}, {"n": "٢٠", "w": [["يَكَادُ", "يَكَادُ"], ["ٱلْبَرْقُ", "ٱلْبَرْقُ"], ["يَخْطَفُ", "يَخْطَفُ"], ["أَبْصَٰرَهُمْ", "أَبْصَٰرَهُمْ"], ["ۖ", "ۖ"], ["كُلَّمَآ", "كُلَّمَآ"], ["أَضَآءَ", "أَضَآءَ"], ["لَهُم", "لَهُم"], ["مَّشَوْا۟", "مَّشَوْا۟"], ["فِيهِ", "فِيهِ"], ["وَإِذَآ", "وَإِذَآ"], ["أَظْلَمَ", "أَظْلَمَ"], ["عَلَيْهِمْ", "عَلَيْهِمْ"], ["قَامُوا۟", "قَامُوا۟"], ["ۚ", "ۚ"], ["وَلَوْ", "وَلَوْ"], ["شَآءَ", "شَآءَ"], ["ٱللَّهُ", "ٱللَّهُ"], ["لَذَهَبَ", "لَذَهَبَ"], ["بِسَمْعِهِمْ", "بِسَمْعِهِمْ"], ["وَأَبْصَٰرِهِمْ", "وَأَبْصَٰرِهِمْ"], ["ۚ", "ۚ"], ["إِنَّ", "إِنَّ"], ["ٱللَّهَ", "ٱللَّهَ"], ["عَلَىٰ", "عَلَىٰ"], ["كُلِّ", "كُلِّ"], ["شَىْءٍۢ", "شَىْءٍۢ"], ["قَدِيرٌۭ", "قَدِيرٌۭ"]]}]}, "6": {"ar": "٦", "range": "البقرة ٢١ - ٢٢", "verses": [{"n": "٢١", "w": [["يَٰٓأَيُّهَا", "يَٰٓأَيُّهَا"], ["ٱلنَّاسُ", "ٱلنَّاسُ"], ["ٱعْبُدُوا۟", "ٱعْبُدُوا۟"], ["رَبَّكُمُ", "رَبَّكُمُ"], ["ٱلَّذِى", "ٱلَّذِى"], ["خَلَقَكُمْ", "خَلَقَكُمْ"], ["وَٱلَّذِينَ", "وَٱلَّذِينَ"], ["مِن", "مِن"], ["قَبْلِكُمْ", "قَبْلِكُمْ"], ["لَعَلَّكُمْ", "لَعَلَّكُمْ"], ["تَتَّقُونَ", "تَتَّقُونَ"]]}, {"n": "٢٢", "w": [["ٱلَّذِى", "ٱلَّذِى"], ["جَعَلَ", "جَعَلَ"], ["لَكُمُ", "لَكُمُ"], ["ٱلْأَرْضَ", "ٱلْأَرْضَ"], ["فِرَٰشًۭا", "فِرَٰشًۭا"], ["وَٱلسَّمَآءَ", "وَٱلسَّمَآءَ"], ["بِنَآءًۭ", "بِنَآءًۭ"], ["وَأَنزَلَ", "وَأَنزَلَ"], ["مِنَ", "مِنَ"], ["ٱلسَّمَآءِ", "ٱلسَّمَآءِ"], ["مَآءًۭ", "مَآءًۭ"], ["فَأَخْرَجَ", "فَأَخْرَجَ"], ["بِهِۦ", "بِهِۦ"], ["مِنَ", "مِنَ"], ["ٱلثَّمَرَٰتِ", "ٱلثَّمَرَٰتِ"], ["رِزْقًۭا", "رِزْقًۭا"], ["لَّكُمْ ۖ", "لَّكُمْ ۖ"], ["فَلَا", "فَلَا"], ["تَجْعَلُوا۟", "تَجْعَلُوا۟"], ["لِلَّهِ", "لِلَّهِ"], ["أَندَادًۭا", "أَندَادًۭا"], ["وَأَنتُمْ", "وَأَنتُمْ"], ["تَعْلَمُونَ", "تَعْلَمُونَ"]]}]}, "7": {"ar": "٧", "range": "البقرة ٢٣ - ٢٥", "verses": [{"n": "٢٣", "w": [["وَإِن", "وَإِن"], ["كُنتُمْ", "كُنتُمْ"], ["فِى", "فِى"], ["رَيْبٍۢ", "رَيْبٍۢ"], ["مِّمَّا", "مِّمَّا"], ["نَزَّلْنَا", "نَزَّلْنَا"], ["عَلَىٰ", "عَلَىٰ"], ["عَبْدِنَا", "عَبْدِنَا"], ["فَأْتُوا۟", "فَأْتُوا۟"], ["بِسُورَةٍۢ", "بِسُورَةٍۢ"], ["مِّن", "مِّن"], ["مِّثْلِهِۦ", "مِّثْلِهِۦ"], ["وَٱدْعُوا۟", "وَٱدْعُوا۟"], ["شُهَدَآءَكُم", "شُهَدَآءَكُم"], ["مِّن", "مِّن"], ["دُونِ", "دُونِ"], ["ٱللَّهِ", "ٱللَّهِ"], ["إِن", "إِن"], ["كُنتُمْ", "كُنتُمْ"], ["صَٰدِقِينَ", "صَٰدِقِينَ"]]}, {"n": "٢٤", "w": [["فَإِن", "فَإِن"], ["لَّمْ", "لَّمْ"], ["تَفْعَلُوا۟", "تَفْعَلُوا۟"], ["وَلَن", "وَلَن"], ["تَفْعَلُوا۟", "تَفْعَلُوا۟"], ["فَٱتَّقُوا۟", "فَٱتَّقُوا۟"], ["ٱلنَّارَ", "ٱلنَّارَ"], ["ٱلَّتِى", "ٱلَّتِى"], ["وَقُودُهَا", "وَقُودُهَا"], ["ٱلنَّاسُ", "ٱلنَّاسُ"], ["وَٱلْحِجَارَةُ ۖ", "وَٱلْحِجَارَةُ ۖ"], ["أُعِدَّتْ", "أُعِدَّتْ"], ["لِلْكَٰفِرِينَ", "لِلْكَٰفِرِينَ"]]}, {"n": "٢٥", "w": [["وَبَشِّرِ", "وَبَشِّرِ"], ["ٱلَّذِينَ", "ٱلَّذِينَ"], ["ءَامَنُوا۟", "ءَامَنُوا۟"], ["وَعَمِلُوا۟", "وَعَمِلُوا۟"], ["ٱلصَّٰلِحَٰتِ", "ٱلصَّٰلِحَٰتِ"], ["أَنَّ", "أَنَّ"], ["لَهُمْ", "لَهُمْ"], ["جَنَّٰتٍۢ", "جَنَّٰتٍۢ"], ["تَجْرِى", "تَجْرِى"], ["مِن", "مِن"], ["تَحْتِهَا", "تَحْتِهَا"], ["ٱلْأَنْهَٰرُ ۖ", "ٱلْأَنْهَٰرُ ۖ"], ["كُلَّمَا", "كُلَّمَا"], ["رُزِقُوا۟", "رُزِقُوا۟"], ["مِنْهَا", "مِنْهَا"], ["مِن", "مِن"], ["ثَمَرَةٍۢ", "ثَمَرَةٍۢ"], ["رِّزْقًۭا ۙ", "رِّزْقًۭا ۙ"], ["قَالُوا۟", "قَالُوا۟"], ["هَٰذَا", "هَٰذَا"], ["ٱلَّذِى", "ٱلَّذِى"], ["رُزِقْنَا", "رُزِقْنَا"], ["مِن", "مِن"], ["قَبْلُ ۖ", "قَبْلُ ۖ"], ["وَأُتُوا۟", "وَأُتُوا۟"], ["بِهِۦ", "بِهِۦ"], ["مُتَشَٰبِهًۭا ۖ", "مُتَشَٰبِهًۭا ۖ"], ["وَلَهُمْ", "وَلَهُمْ"], ["فِيهَآ", "فِيهَآ"], ["أَزْوَٰجٌۭ", "أَزْوَٰجٌۭ"], ["مُّطَهَّرَةٌۭ ۖ", "مُّطَهَّرَةٌۭ ۖ"], ["وَهُمْ", "وَهُمْ"], ["فِيهَا", "فِيهَا"], ["خَٰلِدُونَ", "خَٰلِدُونَ"]]}]}, "8": {"ar": "٨", "range": "البقرة ٢٦ - ٢٧", "verses": [{"n": "٢٦", "w": [["۞ إِنَّ", "۞ إِنَّ"], ["ٱللَّهَ", "ٱللَّهَ"], ["لَا", "لَا"], ["يَسْتَحْىِۦٓ", "يَسْتَحْىِۦٓ"], ["أَن", "أَن"], ["يَضْرِبَ", "يَضْرِبَ"], ["مَثَلًۭا", "مَثَلًۭا"], ["مَّا", "مَّا"], ["بَعُوضَةًۭ", "بَعُوضَةًۭ"], ["فَمَا", "فَمَا"], ["فَوْقَهَا ۚ", "فَوْقَهَا ۚ"], ["فَأَمَّا", "فَأَمَّا"], ["ٱلَّذِينَ", "ٱلَّذِينَ"], ["ءَامَنُوا۟", "ءَامَنُوا۟"], ["فَيَعْلَمُونَ", "فَيَعْلَمُونَ"], ["أَنَّهُ", "أَنَّهُ"], ["ٱلْحَقُّ", "ٱلْحَقُّ"], ["مِن", "مِن"], ["رَّبِّهِمْ ۖ", "رَّبِّهِمْ ۖ"], ["وَأَمَّا", "وَأَمَّا"], ["ٱلَّذِينَ", "ٱلَّذِينَ"], ["كَفَرُوا۟", "كَفَرُوا۟"], ["فَيَقُولُونَ", "فَيَقُولُونَ"], ["مَاذَآ", "مَاذَآ"], ["أَرَادَ", "أَرَادَ"], ["ٱللَّهُ", "ٱللَّهُ"], ["بِهَٰذَا", "بِهَٰذَا"], ["مَثَلًۭا ۘ", "مَثَلًۭا ۘ"], ["يُضِلُّ", "يُضِلُّ"], ["بِهِۦ", "بِهِۦ"], ["كَثِيرًۭا", "كَثِيرًۭا"], ["وَيَهْدِى", "وَيَهْدِى"], ["بِهِۦ", "بِهِۦ"], ["كَثِيرًۭا ۚ", "كَثِيرًۭا ۚ"], ["وَمَا", "وَمَا"], ["يُضِلُّ", "يُضِلُّ"], ["بِهِۦٓ", "بِهِۦٓ"], ["إِلَّا", "إِلَّا"], ["ٱلْفَٰسِقِينَ", "ٱلْفَٰسِقِينَ"]]}, {"n": "٢٧", "w": [["ٱلَّذِينَ", "ٱلَّذِينَ"], ["يَنقُضُونَ", "يَنقُضُونَ"], ["عَهْدَ", "عَهْدَ"], ["ٱللَّهِ", "ٱللَّهِ"], ["مِنۢ", "مِنۢ"], ["بَعْدِ", "بَعْدِ"], ["مِيثَٰقِهِۦ", "مِيثَٰقِهِۦ"], ["وَيَقْطَعُونَ", "وَيَقْطَعُونَ"], ["مَآ", "مَآ"], ["أَمَرَ", "أَمَرَ"], ["ٱللَّهُ", "ٱللَّهُ"], ["بِهِۦٓ", "بِهِۦٓ"], ["أَن", "أَن"], ["يُوصَلَ", "يُوصَلَ"], ["وَيُفْسِدُونَ", "وَيُفْسِدُونَ"], ["فِى", "فِى"], ["ٱلْأَرْضِ ۚ", "ٱلْأَرْضِ ۚ"], ["أُو۟لَٰٓئِكَ", "أُو۟لَٰٓئِكَ"], ["هُمُ", "هُمُ"], ["ٱلْخَٰسِرُونَ", "ٱلْخَٰسِرُونَ"]]}]}, "9": {"ar": "٩", "range": "البقرة ٢٨ - ٣٠", "verses": [{"n": "٢٨", "w": [["كَيْفَ", "كَيْفَ"], ["تَكْفُرُونَ", "تَكْفُرُونَ"], ["بِٱللَّهِ", "بِٱللَّهِ"], ["وَكُنتُمْ", "وَكُنتُمْ"], ["أَمْوَٰتًۭا", "أَمْوَٰتًۭا"], ["فَأَحْيَـٰكُمْ ۖ", "فَأَحْيَـٰكُمْ ۖ"], ["ثُمَّ", "ثُمَّ"], ["يُمِيتُكُمْ", "يُمِيتُكُمْ"], ["ثُمَّ", "ثُمَّ"], ["يُحْيِيكُمْ", "يُحْيِيكُمْ"], ["ثُمَّ", "ثُمَّ"], ["إِلَيْهِ", "إِلَيْهِ"], ["تُرْجَعُونَ", "تُرْجَعُونَ"]]}, {"n": "٢٩", "w": [["هُوَ", "هُوَ"], ["ٱلَّذِى", "ٱلَّذِى"], ["خَلَقَ", "خَلَقَ"], ["لَكُم", "لَكُم"], ["مَّا", "مَّا"], ["فِى", "فِى"], ["ٱلْأَرْضِ", "ٱلْأَرْضِ"], ["جَمِيعًۭا", "جَمِيعًۭا"], ["ثُمَّ", "ثُمَّ"], ["ٱسْتَوَىٰٓ", "ٱسْتَوَىٰٓ"], ["إِلَى", "إِلَى"], ["ٱلسَّمَآءِ", "ٱلسَّمَآءِ"], ["فَسَوَّىٰهُنَّ", "فَسَوَّىٰهُنَّ"], ["سَبْعَ", "سَبْعَ"], ["سَمَـٰوَٰتٍۢ ۚ", "سَمَـٰوَٰتٍۢ ۚ"], ["وَهُوَ", "وَهُوَ"], ["بِكُلِّ", "بِكُلِّ"], ["شَىْءٍ", "شَىْءٍ"], ["عَلِيمٌۭ", "عَلِيمٌۭ"]]}, {"n": "٣٠", "w": [["وَإِذْ", "وَإِذْ"], ["قَالَ", "قَالَ"], ["رَبُّكَ", "رَبُّكَ"], ["لِلْمَلَـٰٓئِكَةِ", "لِلْمَلَـٰٓئِكَةِ"], ["إِنِّى", "إِنِّى"], ["جَاعِلٌۭ", "جَاعِلٌۭ"], ["فِى", "فِى"], ["ٱلْأَرْضِ", "ٱلْأَرْضِ"], ["خَلِيفَةًۭ ۖ", "خَلِيفَةًۭ ۖ"], ["قَالُوٓا۟", "قَالُوٓا۟"], ["أَتَجْعَلُ", "أَتَجْعَلُ"], ["فِيهَا", "فِيهَا"], ["مَن", "مَن"], ["يُفْسِدُ", "يُفْسِدُ"], ["فِيهَا", "فِيهَا"], ["وَيَسْفِكُ", "وَيَسْفِكُ"], ["ٱلدِّمَآءَ", "ٱلدِّمَآءَ"], ["وَنَحْنُ", "وَنَحْنُ"], ["نُسَبِّحُ", "نُسَبِّحُ"], ["بِحَمْدِكَ", "بِحَمْدِكَ"], ["وَنُقَدِّسُ", "وَنُقَدِّسُ"], ["لَكَ ۖ", "لَكَ ۖ"], ["قَالَ", "قَالَ"], ["إِنِّىٓ", "إِنِّىٓ"], ["أَعْلَمُ", "أَعْلَمُ"], ["مَا", "مَا"], ["لَا", "لَا"], ["تَعْلَمُونَ", "تَعْلَمُونَ"]]}]}, "10": {"ar": "١٠", "range": "البقرة ٣١ - ٣٣", "verses": [{"n": "٣١", "w": [["وَعَلَّمَ", "وَعَلَّمَ"], ["ءَادَمَ", "ءَادَمَ"], ["ٱلْأَسْمَآءَ", "ٱلْأَسْمَآءَ"], ["كُلَّهَا", "كُلَّهَا"], ["ثُمَّ", "ثُمَّ"], ["عَرَضَهُمْ", "عَرَضَهُمْ"], ["عَلَى", "عَلَى"], ["ٱلْمَلَـٰٓئِكَةِ", "ٱلْمَلَـٰٓئِكَةِ"], ["فَقَالَ", "فَقَالَ"], ["أَنۢبِـُٔونِى", "أَنۢبِـُٔونِى"], ["بِأَسْمَآءِ", "بِأَسْمَآءِ"], ["هَـٰٓؤُلَآءِ", "هَـٰٓؤُلَآءِ"], ["إِن", "إِن"], ["كُنتُمْ", "كُنتُمْ"], ["صَـٰدِقِينَ", "صَـٰدِقِينَ"]]}, {"n": "٣٢", "w": [["قَالُوا۟", "قَالُوا۟"], ["سُبْحَـٰنَكَ", "سُبْحَـٰنَكَ"], ["لَا", "لَا"], ["عِلْمَ", "عِلْمَ"], ["لَنَآ", "لَنَآ"], ["إِلَّا", "إِلَّا"], ["مَا", "مَا"], ["عَلَّمْتَنَآ ۖ", "عَلَّمْتَنَآ ۖ"], ["إِنَّكَ", "إِنَّكَ"], ["أَنتَ", "أَنتَ"], ["ٱلْعَلِيمُ", "ٱلْعَلِيمُ"], ["ٱلْحَكِيمُ", "ٱلْحَكِيمُ"]]}, {"n": "٣٣", "w": [["قَالَ", "قَالَ"], ["يَـٰٓـَٔادَمُ", "يَـٰٓـَٔادَمُ"], ["أَنۢبِئْهُم", "أَنۢبِئْهُم"], ["بِأَسْمَآئِهِمْ ۖ", "بِأَسْمَآئِهِمْ ۖ"], ["فَلَمَّآ", "فَلَمَّآ"], ["أَنۢبَأَهُم", "أَنۢبَأَهُم"], ["بِأَسْمَآئِهِمْ", "بِأَسْمَآئِهِمْ"], ["قَالَ", "قَالَ"], ["أَلَمْ", "أَلَمْ"], ["أَقُل", "أَقُل"], ["لَّكُمْ", "لَّكُمْ"], ["إِنِّىٓ", "إِنِّىٓ"], ["أَعْلَمُ", "أَعْلَمُ"], ["غَيْبَ", "غَيْبَ"], ["ٱلسَّمَـٰوَٰتِ", "ٱلسَّمَـٰوَٰتِ"], ["وَٱلْأَرْضِ", "وَٱلْأَرْضِ"], ["وَأَعْلَمُ", "وَأَعْلَمُ"], ["مَا", "مَا"], ["تُبْدُونَ", "تُبْدُونَ"], ["وَمَا", "وَمَا"], ["كُنتُمْ", "كُنتُمْ"], ["تَكْتُمُونَ", "تَكْتُمُونَ"]]}]}};</script>
+<script>(function(){
+var $=function(i){return document.getElementById(i)};
+var ov=$('ov'),tx=$('tx'),go=$('go'),rs=$('rs'),ms=$('ms'),sc=$('sc');
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+var S0=null,words=[],rec=null,listening=false,S=null,sess=[],consumed=0,base=0,timer=null,finished=false;
+function norm(s){return s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[ٱأإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\u0621-\u064A]/g,'')}
+function vars(raw){var o=[],a=norm(raw),b=norm(raw.replace(/\u0648\u0670/g,'\u0627').replace(/\u0670/g,'\u0627')),c;
+o.push(a);if(b&&b!=a)o.push(b);
+[a,b].forEach(function(x){c=x.replace(/\u0621/g,'').replace(/\u0627{2,}/g,'\u0627');if(c&&o.indexOf(c)<0)o.push(c);c=x.replace(/\u0621/g,'\u0627').replace(/\u0627{2,}/g,'\u0627');if(c&&o.indexOf(c)<0)o.push(c)});
+return o}
+function sk(s){return s.replace(/[اويى]/g,'')}
+function stp(s){return s.length>4?s.replace(/^(ال|و|ف|بال|لل)/,''):s}
+function likeS(a,b){if(!a||!b)return false;if(a==b)return true;if(sk(a).length>=3&&sk(a)==sk(b))return true;var l=Math.max(a.length,b.length);return l>2&&1-lev(a,b)/l>=0.8}
+function lev(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++){d[i]=[i]}for(j=1;j<=n;j++)d[0][j]=j;
+for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[m][n]}
+function ph(s){return s.replace(/ف/g,'ب').replace(/[صثش]/g,'س').replace(/[ذظ]/g,'ز').replace(/ض/g,'د').replace(/ط/g,'ت').replace(/[قغ]/g,'ك').replace(/[حخ]/g,'ه').replace(/[عء]/g,'ا').replace(/ه$/,'ا').replace(/ا+/g,'ا')}
+function like(a,b){if(!a||!b)return false;if(a==b)return true;var l=Math.max(a.length,b.length);
+if(sk(a).length>=2&&sk(a)==sk(b))return true;if(stp(a)==stp(b)&&stp(a).length>=2)return true;
+if(l<=2)return stp(a)==stp(b)&&a.length>1&&b.length>1;
+if(l<=4&&lev(a,b)<=1&&(a[0]==b[0]||ph(a)[0]==ph(b)[0]))return true;
+var th=l<=3?0.66:l<=5?0.6:0.62;if(1-lev(a,b)/l>=th)return true;var pa=ph(a),pb=ph(b);if(pa==pb&&l>=3)return true;var l2=Math.max(pa.length,pb.length);return l2>2&&1-lev(pa,pb)/l2>=(l2<=3?0.7:l2<=5?0.67:0.66)}
+function prep(arr){var o=[],i;for(i=0;i<arr.length;i++){var w=norm(arr[i]);if(!w)continue;
+if(w=='الف'&&norm(arr[i+1]||'')=='لام'&&norm(arr[i+2]||'')=='ميم'){o.push('الم');i+=2;continue}o.push(w)}return o}
+function fresh(){var st=[],t;for(t=0;t<words.length;t++)st[t]=0;return {st:st,i:0,nz:0}}
+function copy(s){return {st:s.st.slice(),i:s.i,nz:s.nz||0}}
+function X(i){return i<words.length?words[i].n:''}
+function L(w,i){if(i>=words.length)return false;var v=words[i].v,k;for(k=0;k<v.length;k++)if(like(w,v[k]))return true;return false}
+function LJS(w,i,c){var k,j,v=[''];for(k=0;k<c;k++){if(i+k>=words.length)return false;var nv=[];for(j=0;j<v.length;j++)words[i+k].v.forEach(function(x){nv.push(v[j]+x)});v=nv}
+for(k=0;k<v.length;k++)if(likeS(w,v[k]))return true;return false}
+function LJ(w,i,c){var k,j,v=[''];for(k=0;k<c;k++){if(i+k>=words.length)return false;var nv=[];for(j=0;j<v.length;j++)words[i+k].v.forEach(function(x){nv.push(v[j]+x)});v=nv}
+for(k=0;k<v.length;k++)if(like(w,v[k]))return true;return false}
+/* Alignment: edit-distance (DP) between the heard tokens and the expected words, from the session start state.
+   match=ok, wrong word in place=red, word never heard=orange, extra heard token=ignored. */
+function sim(w,i){var v=words[i].v,k,b=0,r;if(!w)return 0;for(k=0;k<v.length;k++){if(w==v[k])return 1;var l=Math.max(w.length,v[k].length);r=Math.max(1-lev(w,v[k])/l,0.5*(1-lev(ph(w),ph(v[k]))/Math.max(ph(w).length,ph(v[k]).length))+0.3);if(r>b&&like(w,v[k]))b=r}return b}
+function align(s0,toks,commit){var n=words.length,p0=s0.i,m=toks.length,s=copy(s0),i,j;
+if(!m||p0>=n)return s;
+var K=Math.min(n-p0,2*m+10),INF=1e9,D=[],B=[],cache={};
+function sm(a,j){var key=a+'|'+j;if(cache[key]===undefined)cache[key]=sim(toks[a],p0+j);return cache[key]}
+function mg(a,j,c){var key='m'+a+'|'+j+'|'+c;if(cache[key]===undefined)cache[key]=LJS(toks[a],p0+j,c)?1:0;return cache[key]}
+function sp(a,j){var key='s'+a+'|'+j;if(cache[key]===undefined)cache[key]=(a+1<m&&LJS(toks[a]+toks[a+1],p0+j,1))?1:0;return cache[key]}
+for(i=0;i<=m;i++){D[i]=[];B[i]=[];for(j=0;j<=K;j++){D[i][j]=INF;B[i][j]=null}}
+D[0][0]=0;
+var d=0,ci0=0,cj0=0,cop;function rel(ni,nj,c,op){if(nj<=K&&ni<=m&&d+c<D[ni][nj]-1e-9){D[ni][nj]=d+c;B[ni][nj]=[ci0,cj0,op]}}
+for(i=0;i<=m;i++)for(j=Math.max(0,Math.floor(i*0.6)-6);j<=K&&j<=Math.ceil(i*1.6)+10;j++){d=D[i][j];if(d>=INF)continue;ci0=i;cj0=j;
+if(i<m){rel(i+1,j,0.6,'ins');
+if(j<K){var r=sm(i,j);if(r>0)rel(i+1,j+1,(1-r)*0.4,'ok');else rel(i+1,j+1,1,'sub');
+if(j+1<K&&mg(i,j,2))rel(i+1,j+2,0.1,'m2');
+if(j+2<K&&toks[i].length>=6&&mg(i,j,3))rel(i+1,j+3,0.15,'m3');
+if(sp(i,j))rel(i+2,j+1,0.1,'sp')}}
+if(j<K)rel(i,j+1,1,'del')}
+var bj=0,bc=INF;for(j=0;j<=K;j++){if(D[m][j]<=bc+1e-9&&D[m][j]<INF){bc=D[m][j];bj=j}}
+/* trailing: drop op ends that are only ins/del at the very end */
+var ops=[],ci=m,cj=bj,e;while(ci>0||cj>0){e=B[ci][cj];if(!e)break;ops.push({op:e[2],i:e[0],j:e[1],ni:ci,nj:cj});ci=e[0];cj=e[1]}
+ops.reverse();
+var last=ops.length-1;while(last>=0&&(ops[last].op=='ins'))last--;
+var endJ=0,t,o;
+for(t=0;t<=last;t++){o=ops[t];var w0=p0+o.j;
+if(o.op=='ok'||o.op=='m2'||o.op=='m3'||o.op=='sp'){for(j=o.j;j<o.nj;j++)if(s.st[p0+j]!=2)s.st[p0+j]=1;endJ=o.nj}
+else if(o.op=='sub'){var pv=t>0?ops[t-1].op:'',nx=t<last?ops[t+1].op:'',tkn=toks[o.i];
+if(((pv=='ok'||pv=='m2'||pv=='sp'||pv=='m3')&&(nx=='ok'||nx=='m2'||nx=='sp'||nx=='m3')&&near(tkn,words[w0].n))){if(s.st[w0]!=2)s.st[w0]=1}else if(weak[tkn]){if(s.st[w0]==0)s.st[w0]=3}else s.st[w0]=2;endJ=o.nj}
+else if(o.op=='del'){if(commit&&s.st[w0]==0)s.st[w0]=(weak[toks[o.i]]||(o.i>0&&weak[toks[o.i-1]]))?3:2;endJ=commit?o.nj:o.j}}
+/* trailing deletions/subs after the last confirmed match are not judged yet */
+var lastOk=-1;for(t=0;t<=last;t++){o=ops[t];if(o.op=='ok'||o.op=='m2'||o.op=='m3'||o.op=='sp')lastOk=t}
+if(commit&&lastOk>=0){for(t=lastOk+1;t<=last;t++){o=ops[t];if(o.op=='del'&&s.st[p0+o.j]==2&&s0.st[p0+o.j]!=2)s.st[p0+o.j]=0;if(o.op=='sub'&&false){}}
+endJ=ops[lastOk].nj;for(t=lastOk+1;t<=last;t++){o=ops[t];if(o.op=='sub')endJ=o.nj}}
+/* heard-but-wrong at the tail: a real word that fits nothing near the next expected words goes red right away */
+var tail=[],q;for(t=ops.length-1;t>=0&&ops[t].op=='ins';t--)tail.unshift(ops[t]);
+if(lastOk>=0||last<0||ops.length){var gotRed=0;for(q=0;q<tail.length&&p0+endJ<n;q++){var tk=toks[tail[q].i];if(tk.length>=2&&weak[tk]&&sim(tk,p0+endJ)==0&&!(p0+endJ>0&&sim(tk,p0+endJ-1)>0)){s.st[p0+endJ]=3;endJ++;continue}
+if(tk.length>=2&&sim(tk,p0+endJ)==0&&!(p0+endJ>0&&sim(tk,p0+endJ-1)>0)){s.st[p0+endJ]=2;(s.tl=s.tl||[]).push(p0+endJ);endJ++}else break}}
+s.i=p0+endJ;s.nz=0;return s}
+function near(w,x){if(!w||!x)return false;var l=Math.max(w.length,x.length);return 1-lev(w,x)/l>=0.34||1-lev(ph(w),ph(x))/Math.max(ph(w).length,ph(x).length,1)>=0.4||(w[0]==x[0]&&l<=5)}
+function reds(s){var c=0,t;for(t=0;t<s.st.length;t++)if(s.st[t]==2)c++;return c}
+function paint(s0){var s=copy(s0);s.tl=s0.tl;var q0;for(q0=0;q0<s.i&&q0<s.st.length;q0++)if(s.st[q0]==0)s.st[q0]=3;var els=tx.querySelectorAll('.w'),ok=0,bad=0,unk=0,t;
+for(t=0;t<els.length;t++){var c='w';if(s.st[t]==1){c+=' ok';ok++}else if(s.st[t]==2){c+=' bad';bad++;if(t==s.i&&listening)c+=' cur'}else if(s.st[t]==3){c+=' unk';unk++}else if(t==s.i&&listening)c+=' cur';els[t].className=c}
+sc.textContent=(ok||bad||unk)?('صح '+ok+' • أخطاء '+bad+(unk?' • مش واضحة '+unk:'')+' من '+words.length+' كلمة'):'';
+if(s.i>=words.length&&!finished){finished=true;finish(bad,unk)}
+var c2=tx.querySelector('.cur');if(c2&&c2.scrollIntoView&&!window.__noscroll)c2.scrollIntoView({block:'nearest'})}
+function finish(bad,unk){if(listening)stop(true);ms.textContent=bad?'خلّصت الورد. راجع الكلمات الحمراء وجرّب تعيد.':unk?'خلّصت الورد من غير أخطاء مؤكدة. الكلمات البرتقالي ما اتسمعتش كويس، جرّب تعيدها.':'ما شاء الله، ورد كامل من غير أخطاء!'}
+function render(day){var d=VERSES[day];words=[];var h='';
+d.verses.forEach(function(v){v.w.forEach(function(w){var nn=norm(w[1]);if(nn){h+='<span class="w">'+w[0]+'</span> ';words.push({n:nn,v:vars(w[1])})}else h+='<span class="mk">'+w[0]+'</span> '});h+='<span class="vn">﴿'+v.n+'﴾</span> '});
+tx.innerHTML=h;$('st-t').textContent=d.title||('سمّع الورد - اليوم '+d.ar+' ('+d.range+')')}
+function keep(prev,nx){var t;if(nx.i<prev.i&&listening&&0)nx.i=prev.i;return nx}
+function commit(){if(!S)return;if(sess.length>consumed){S=keep(S,align(S0,prep(sess.slice(base)),true));consumed=sess.length}paint(S)}
+function show(){var d=copy(S);if(sess.length>consumed)d=keep(S,align(S0,prep(sess.slice(base)),false));paint(d)}
+
+var evT=0,lastT=0,fails=0,lowc=false,weak={},startT=0;
+function same(a,b){a=norm(a);b=norm(b);return !!a&&!!b&&(a==b||like(a,b))}
+function pre(L0,t){if(!L0.length||t.length<L0.length)return false;var c=0,k;for(k=0;k<L0.length;k++)if(same(L0[k],t[k]))c++;return L0.length==1?c==1:c>=Math.ceil(L0.length*0.8)}
+function bestAlt(res){var best=res[0],bs=-1,k,t,sc,x,j,n=words.length,w0=S0?S0.i:0;
+for(k=0;k<res.length;k++){t=prep(res[k].transcript.split(/\s+/).filter(Boolean));sc=0;
+for(x=0;x<t.length;x++){for(j=w0;j<Math.min(n,w0+t.length+12);j++)if(sim(t[x],j)>0){sc++;break}}
+if(sc>bs){bs=sc;best=res[k]}}return best}
+function collect(R){var segs=[],i,toks,T,k,flat,m;lowc=false;weak={};
+for(i=0;i<R.length;i++){var al=[];for(k=0;k<R[i].length;k++)al.push(R[i][k]);var b=bestAlt(al);
+if(b.confidence>0&&b.confidence<0.35&&R[i].isFinal)lowc=true;
+toks=b.transcript.split(/\s+/).filter(Boolean);if(!toks.length)continue;if(b.confidence>0&&b.confidence<0.5)toks.forEach(function(x){weak[norm(x)]=1});
+while(segs.length&&pre(segs[segs.length-1],toks))segs.pop();
+flat=[].concat.apply([],segs);
+if(flat.length&&pre(flat,toks)){segs=[];flat=[]}
+m=Math.min(8,flat.length,toks.length);for(k=m;k>=2;k--){var ok=true,q;for(q=0;q<k;q++)if(!same(flat[flat.length-k+q],toks[q])){ok=false;break}if(ok){toks=toks.slice(k);break}}
+if(toks.length)segs.push(toks)}
+return [].concat.apply([],segs)}
+function reset(){clearTimeout(timer);if(rec){try{rec.onend=null;rec.abort()}catch(e){}rec=null}listening=false;finished=false;sess=[];consumed=0;base=0;S=fresh();S0=copy(S);go.textContent='ابدأ التسميع';go.className='';ms.textContent='';paint(S)}
+function start(){if(!SR){ms.textContent='المتصفح ده مش بيدعم التعرف على الصوت. افتح الصفحة في Chrome أو Safari (مش جوه تطبيق انستجرام).';return}
+if(listening){stop();return}
+S0=copy(S);sess=[];consumed=0;base=0;
+startT=Date.now();lastT=Date.now();var r=mk();rec=r;listening=true;go.textContent='إيقاف';go.className='live';ms.textContent='سمّع... بسم الله';try{r.start()}catch(x){}paint(S)}
+function mk(){var r=new SR();r.lang='ar-SA';r.continuous=true;r.interimResults=true;sess=[];consumed=0;base=0;
+r.maxAlternatives=5;try{if(window.SpeechRecognitionPhrase&&'phrases' in r){var ph=[],pi;for(pi=S0.i;pi<Math.min(words.length,S0.i+40);pi++)ph.push(new SpeechRecognitionPhrase(words[pi].n,6));r.phrases=ph}}catch(x){}
+r.onresult=function(e){fails=0;lastT=Date.now();var nw=collect(e.results),fin=e.results[e.results.length-1].isFinal;
+if(nw.length<consumed)consumed=nw.length;if(nw.length<base)base=nw.length;sess=nw;
+clearTimeout(timer);if(fin){commit()}else{show();timer=setTimeout(commit,1400)}};
+r.onerror=function(e){if(e.error=='not-allowed'||e.error=='service-not-allowed'){ms.textContent='لازم تسمح للمتصفح باستخدام الميكروفون.';listening=false;go.textContent='ابدأ التسميع';go.className=''}else if(e.error=='no-speech'){}else if(e.error!='aborted'){cyc(r)}};
+r.onstart=r.onaudiostart=r.onsoundstart=r.onspeechstart=function(){evT=Date.now()};
+r.onend=function(){cyc(r)};
+return r}
+function cyc(r){if(!listening||rec!==r)return;rec=null;clearTimeout(timer);commit();S0=copy(S);sess=[];consumed=0;base=0;try{r.onresult=r.onend=r.onerror=null}catch(x){}
+var r2=mk();rec=r2;lastT=Date.now();evT=Date.now();var tries=0;(function go2(){if(!listening||rec!==r2)return;try{r2.start()}catch(x){if(++tries<200)setTimeout(go2,100)}})()}
+function stop(quiet){clearTimeout(timer);commit();listening=false;go.textContent='ابدأ التسميع';go.className='';if(rec){var r=rec;rec=null;try{r.onend=null;r.stop()}catch(e){}}paint(S);if(!quiet&&(!ms.textContent||/سمّع/.test(ms.textContent)))ms.textContent='اتوقف التسميع. تقدر تكمل أو تعيد من الأول.'}
+function skip(){if(!S||finished||S.i>=words.length)return;commit();S.st[S.i]=2;S.i++;S.nz=0;S0=copy(S);base=sess.length;consumed=sess.length;ms.textContent='اتحسبت غلطة وكمّلنا للكلمة اللي بعدها.';paint(S)}
+if($('sk'))$('sk').onclick=skip;setInterval(function(){if(!listening)return;var now=Date.now();if(!rec){var r3=mk();rec=r3;lastT=evT=now;try{r3.start()}catch(e){}return}if(now-Math.max(lastT,evT)>3500){var r=rec;lastT=evT=now;try{r.stop()}catch(e){}setTimeout(function(){if(listening&&rec===r)cyc(r)},600)}},1000);
+go.onclick=start;rs.onclick=function(){reset();ms.textContent='رجعنا من الأول.'};
+$('cl').onclick=function(){reset();ov.className='ov'};
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-rec]');if(!b)return;render(b.getAttribute('data-rec'));reset();ov.className='ov on'});
+ov.addEventListener('click',function(e){if(e.target===ov){reset();ov.className='ov'}});
+window.__ydqOpen=function(title,vs){VERSES['rv']={ar:'',range:'',title:title,verses:vs};render('rv');reset();ov.className='ov on'};
+window.__ydq={weak:function(){return weak},skip:function(S1){var x=copy(S1);x.st[x.i]=2;x.i++;return x},align:align,prep:prep,setWords:function(a){words=a.map(function(x){return {n:norm(x),v:vars(x)}})},fresh:fresh,reds:reds};
+})();
+</script><script>
+(function(){var f=document.getElementById('jf'),i=document.getElementById('jn'),m=document.getElementById('jm');
+f.addEventListener('submit',function(e){e.preventDefault();
+var v=i.value.replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-1632}).replace(/\D/g,'');
+var el=v&&document.getElementById('day-'+parseInt(v,10));
+if(!el){m.textContent=v?'اليوم ده لسه مش موجود':'اكتب رقم اليوم';return}
+m.textContent='';el.scrollIntoView({behavior:'smooth',block:'center'});
+el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');i.blur()})})();
+</script><script data-goatcounter="https://yourdailyquran.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
