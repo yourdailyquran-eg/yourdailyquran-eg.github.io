@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="ydq-v" content="25"><script>(function(){try{var m=document.querySelector('meta[name="ydq-v"]');if(!m||sessionStorage.getItem("ydqv4"))return;fetch(location.pathname+"?v="+Date.now(),{cache:"reload"}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="ydq-v" content="(\d+)"/);if(x&&x[1]!==m.content){sessionStorage.setItem("ydqv4","1");location.reload()}}).catch(function(){})}catch(e){}})()</script>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="ydq-v" content="26"><script>(function(){try{var m=document.querySelector('meta[name="ydq-v"]');if(!m||sessionStorage.getItem("ydqv4"))return;fetch(location.pathname+"?v="+Date.now(),{cache:"reload"}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="ydq-v" content="(\d+)"/);if(x&&x[1]!==m.content){sessionStorage.setItem("ydqv4","1");location.reload()}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ابدأ من الأول - وردك اليومي</title>
 <meta name="description" content="ورد قرآني قصير كل يوم، من أول البقرة. ابدأ من اليوم الأول واحفظ معنا يومًا بيوم.">
@@ -57,7 +57,21 @@ ol{list-style:none;padding:0;display:grid;gap:12px}
 #rs{background:#22232a;color:#e9e2d0}
 .st{font-size:13px;color:#c9a24b;text-align:center;min-height:20px;margin-top:10px;line-height:1.7}
 .sc{text-align:center;font-size:13px;color:#b9b3a2;margin-top:4px}
-</style></head><body><main>
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:0;max-width:460px;margin:0 auto;background:#0b0d12ee;backdrop-filter:blur(6px);border-bottom:1px solid #2b2a22}
+.tab{flex:1;border:0;background:none;color:#9a9484;font:inherit;font-size:16px;font-weight:600;padding:16px 8px 13px;cursor:pointer;border-bottom:3px solid transparent}
+.tab.on{color:#e8c26a;border-bottom-color:#c9a24b}
+.pane{display:none}.pane.on{display:block}
+.rv-card{background:#14161d;border:1px solid #2b2a22;border-radius:16px;padding:16px;margin-top:6px;display:grid;gap:14px}
+.rv-card label{display:block;font-size:13px;color:#9a9484;margin-bottom:6px}
+.rv-card select,.rv-card input{width:100%;background:#0f1117;border:1px solid #2b2a22;border-radius:14px;color:#f3ead2;font:inherit;font-size:16px;padding:12px 14px;outline:none;text-align:center}
+.rv-card select{text-align-last:center}
+.rv-card select:focus,.rv-card input:focus{border-color:#c9a24b}
+.rv-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rv-info{font-size:13px;color:#c9a24b;text-align:center;min-height:20px;line-height:1.7}
+.rv-go{border:0;cursor:pointer;font:inherit;font-size:16px;font-weight:600;background:#c9a24b;color:#0b0d12;padding:14px;border-radius:24px}
+.rv-go:disabled{background:#22232a;color:#6f6a5c}
+</style></head><body><nav class="tabs" role="tablist"><button class="tab on" id="tab-h" role="tab" data-tab="h">الحفظ</button><button class="tab" id="tab-r" role="tab" data-tab="r">المراجعة</button></nav><main>
+<div class="pane on" id="pane-h">
 <header class="head"><div class="bis">بسم الله الرحمن الرحيم</div><h1>وردك اليومي</h1><h2>ابدأ من الأول</h2>
 <p class="intro">ورد قرآني قصير كل يوم، من أول البقرة. ابدأ من اليوم الأول واحفظ معنا يومًا بيوم.</p><form class="jump" id="jf" autocomplete="off"><input id="jn" type="text" inputmode="numeric" placeholder="اكتب رقم اليوم" aria-label="رقم اليوم"><button type="submit">روح لليوم</button></form><div class="jmsg" id="jm"></div></header>
 <div class="rule"></div>
@@ -77,6 +91,11 @@ ol{list-style:none;padding:0;display:grid;gap:12px}
 <p class="more">وتتحدّث الصفحة كل يوم بورد جديد</p>
 <div class="rule"></div>
 <footer class="foot"><div class="ayah">﴿ وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ ﴾</div><div class="socs"><a class="soc" href="https://www.youtube.com/@YourDailyQuranEG" target="_blank" rel="noopener" aria-label="يوتيوب"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-3.2.5-4.8s-.1-3.2-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg></a><a class="soc" href="https://www.tiktok.com/@yourdailyquran.eg" target="_blank" rel="noopener" aria-label="تيك توك"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.2v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .8.1V9.1a6.1 6.1 0 1 0 5.3 6.1V8.6a7.4 7.4 0 0 0 4.3 1.4V6.8A4.3 4.3 0 0 1 16.6 2z"/></svg></a><a class="soc" href="https://www.instagram.com/yourdailyquran.ar/" target="_blank" rel="noopener" aria-label="انستجرام"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.2-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a></div><div class="handle"><a href="https://www.instagram.com/yourdailyquran.ar/" target="_blank" rel="noopener">@yourdailyquran.ar</a></div></footer>
+</div>
+<div class="pane" id="pane-r"><header class="head"><div class="bis">بسم الله الرحمن الرحيم</div><h1>المراجعة</h1><h2>اختار السورة والآيات وسمّع</h2><p class="intro">اختار أي سورة في القرآن، وحدد من أي آية لأي آية، وبعدها تسمّع اللي حفظته بنفسك. إنت اللي بتتحكم في كمية الورد.</p></header><div class="rule"></div>
+<div class="rv-card"><div><label for="rv-s">السورة</label><select id="rv-s"></select></div><div class="rv-row"><div><label for="rv-a">من آية</label><input id="rv-a" type="text" inputmode="numeric" autocomplete="off"></div><div><label for="rv-z">إلى آية</label><input id="rv-z" type="text" inputmode="numeric" autocomplete="off"></div></div><div class="rv-info" id="rv-i"></div><button class="rv-go" id="rv-go">ابدأ التسميع</button></div>
+<p class="more">الكلام مخفي وإنت تسمّع من حفظك، والغلط بيظهر بالأحمر</p><div class="rule"></div>
+<footer class="foot"><div class="ayah">﴿ وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ ﴾</div></footer></div>
 </main>
 <div class="ov" id="ov"><div class="sheet"><div class="sh-top"><b id="st-t"></b><button class="x" id="cl" aria-label="إغلاق">×</button></div>
 <p class="hint">اضغط ابدأ وسمّع الآيات من حفظك. الكلام مخفي زي الريل. كل كلمة تقولها صح في مكانها بتظهر، والكلمة الغلط أو اللي مش في مكانها بتظهر بالأحمر وتتحسب غلطة. وتقدر تعيد من الأول في أي لحظة.</p>
@@ -211,6 +230,30 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 ov.addEventListener('click',function(e){if(e.target===ov){reset();ov.className='ov'}});
 window.__ydqOpen=function(title,vs){VERSES['rv']={ar:'',range:'',title:title,verses:vs};render('rv');reset();ov.className='ov on'};
 window.__ydq={weak:function(){return weak},skip:function(S1){var x=copy(S1);x.st[x.i]=2;x.i++;return x},align:align,prep:prep,setWords:function(a){words=a.map(function(x){return {n:norm(x),v:vars(x)}})},fresh:fresh,reds:reds};
+})();
+</script><script>
+(function(){var $=function(i){return document.getElementById(i)};
+var AR='٠١٢٣٤٥٦٧٨٩',ar=function(n){return String(n).replace(/\d/g,function(d){return AR[d]})};
+var en=function(s){return String(s).replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-1632}).replace(/\D/g,'')};
+function tab(w){$('pane-h').className='pane'+(w=='h'?' on':'');$('pane-r').className='pane'+(w=='r'?' on':'');$('tab-h').className='tab'+(w=='h'?' on':'');$('tab-r').className='tab'+(w=='r'?' on':'');window.scrollTo(0,0);if(w=='r')load()}
+$('tab-h').onclick=function(){tab('h')};$('tab-r').onclick=function(){tab('r')};
+var Q=window.QURAN||null,loading=false,inited=false;
+function load(){if(Q){init();return}if(loading)return;loading=true;$('rv-i').textContent='جاري التحميل...';
+fetch('1-quran.json').then(function(r){return r.json()}).then(function(j){Q=j;init()}).catch(function(){loading=false;$('rv-i').textContent='تعذّر تحميل السور. جرّب تاني.'})}
+function cur(){var s=parseInt($('rv-s').value,10),n=Q[s][1].length;var a=parseInt(en($('rv-a').value),10),z=parseInt(en($('rv-z').value),10);return {s:s,n:n,a:a,z:z}}
+function info(){var c=cur(),m=$('rv-i'),b=$('rv-go');
+if(!(c.a>=1&&c.z>=1)){m.textContent='اكتب رقم الآية. السورة فيها '+ar(c.n)+' آية.';b.disabled=true;return}
+if(c.a>c.n||c.z>c.n){m.textContent='السورة فيها '+ar(c.n)+' آية بس.';b.disabled=true;return}
+if(c.a>c.z){m.textContent='رقم البداية لازم يكون قبل النهاية.';b.disabled=true;return}
+m.textContent=Q[c.s][0]+' من آية '+ar(c.a)+' إلى '+ar(c.z)+' ('+ar(c.z-c.a+1)+' آية)';b.disabled=false}
+function init(){loading=false;if(inited){info();return}inited=true;var h='';
+Q.forEach(function(s,i){h+='<option value="'+i+'">'+ar(i+1)+'. '+s[0]+' ('+ar(s[1].length)+')</option>'});
+$('rv-s').innerHTML=h;$('rv-s').value=1;setRange();
+$('rv-s').onchange=setRange;$('rv-a').oninput=info;$('rv-z').oninput=info;
+$('rv-go').onclick=function(){var c=cur();if($('rv-go').disabled)return;var vs=[],k;
+for(k=c.a;k<=c.z;k++){vs.push({n:ar(k),w:Q[c.s][1][k-1].split(/\s+/).filter(Boolean).map(function(w){return [w,w]})})}
+window.__ydqOpen('سمّع الورد - '+Q[c.s][0]+' ('+ar(c.a)+' - '+ar(c.z)+')',vs)}}
+function setRange(){var c=cur();$('rv-a').value=ar(1);$('rv-z').value=ar(Math.min(10,c.n));info()}
 })();
 </script><script>
 (function(){var f=document.getElementById('jf'),i=document.getElementById('jn'),m=document.getElementById('jm');
