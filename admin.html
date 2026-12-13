@@ -372,7 +372,7 @@ function deleteLast(){
     html=bumpVersion(html);
     return putFile("index.html",html,fi.sha,"مسح اليوم "+day+" من لوحة التحكم").then(function(){return day});
   }).then(function(day){
-    msg(delMsg,"ok","اتمسح ✅ اليوم "+day+" رجع من الموقع.");
+    msg(delMsg,"ok","اتمسح ✅ اليوم "+day+" اتشال من الموقع.");
     btn.disabled=false;loadDays();
   }).catch(function(e){
     if(e.message!=="__cancel")msg(delMsg,"err","ماحصلش: "+e.message);
