@@ -197,6 +197,7 @@ $("saveToken").onclick=function(){
   msg(authMsg,"work","بيتأكد من المفتاح...");
   api("",{}).then(function(){
     msg(authMsg,"ok","تمام، الاتصال شغال والمفتاح متحفظ.");
+    getFile("index.html").then(function(fi){var d=daysIn(fi.text);if(d.length){$("day").value=String(d[d.length-1]+1);$("edDay").value=String(d[d.length-1])}}).catch(function(){});
   }).catch(function(e){
     msg(authMsg,"err","المفتاح مش مظبوط: "+e.message);
   });
