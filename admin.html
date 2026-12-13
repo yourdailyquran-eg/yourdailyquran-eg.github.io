@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0d12">
+<title>لوحة التحكم — وردك اليومي</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0d12;color:#e9e2d0;font-family:'Noto Kufi Arabic','Segoe UI',Tahoma,sans-serif;line-height:1.7}
+main{max-width:520px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:22px;margin:6px 0 2px;color:#e8c26a}
+.sub{font-size:13px;color:#9a9484;margin-bottom:14px}
+.card{background:#14161d;border:1px solid #2b2a22;border-radius:18px;padding:16px;margin-bottom:14px}
+.card h2{font-size:17px;margin:0 0 4px;color:#f3ead2}
+.card p.hint{font-size:12.5px;color:#9a9484;margin:0 0 12px}
+label{display:block;font-size:13px;color:#b9b3a2;margin:12px 0 6px}
+input,select,textarea{width:100%;background:#0f1117;border:1px solid #2b2a22;border-radius:14px;color:#f3ead2;font:inherit;font-size:16px;padding:13px 14px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#c9a24b}
+textarea{min-height:220px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;direction:ltr;text-align:left;white-space:pre;overflow:auto}
+button{font:inherit;font-size:16px;font-weight:700;border:0;border-radius:16px;padding:16px;width:100%;margin-top:14px;background:#c9a24b;color:#0b0d12;cursor:pointer}
+button.ghost{background:#22232a;color:#e9e2d0}
+button.danger{background:#3a1f1f;color:#f0b4b4;border:1px solid #5a2a2a}
+button:disabled{opacity:.55}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.status{font-size:13.5px;border-radius:14px;padding:12px 14px;margin-top:12px;display:none;white-space:pre-wrap}
+.status.show{display:block}
+.status.ok{background:#12261a;border:1px solid #1f4a2e;color:#9fe0b5}
+.status.err{background:#2a1414;border:1px solid #5a2a2a;color:#f0b4b4}
+.status.work{background:#1a1a12;border:1px solid #4a4526;color:#e8d9a0}
+.pill{display:inline-block;font-size:12px;padding:3px 10px;border-radius:10px;background:#2a2a2a;color:#aaa}
+.pill.on{background:#1f3a2b;color:#7fd6a0}
+.pill.off{background:#3a1f1f;color:#f0b4b4}
+.small{font-size:12px;color:#8d8777}
+a{color:#e8c26a}
+.tabs{display:flex;gap:8px;margin:6px 0 14px}
+.tabs button{margin:0;padding:12px 8px;font-size:14px;background:#191b22;color:#b9b3a2;border:1px solid #2b2a22}
+.tabs button.on{background:#c9a24b;color:#0b0d12}
+.pane{display:none}.pane.on{display:block}
+</style>
+</head><body>
+<main>
+<h1>لوحة تحكم موقع وردك اليومي</h1>
+<div class="sub">من هنا تضيف الحلقات وتعدّل أي حاجة في الموقع من غير ما تحتاج حد.</div>
+
+<div class="card" id="authCard">
+  <h2>الاتصال بالموقع</h2>
+  <p class="hint" id="authHint">لسه محتاج تحط مفتاح التعديل مرة واحدة بس على الموبايل ده.</p>
+  <div id="authStatus"></div>
+  <div id="authForm">
+    <label for="token">مفتاح التعديل (يبدأ بـ github_pat_)</label>
+    <input id="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_...">
+    <button id="saveToken">حفظ المفتاح</button>
+  </div>
+  <div id="authOk" style="display:none">
+    <button class="ghost" id="testConn">اتأكد إن الاتصال شغال</button>
+    <button class="ghost" id="forgetToken">امسح المفتاح من الجهاز</button>
+  </div>
+  <div class="status" id="authMsg"></div>
+</div>
+
+<div class="card">
+  <div class="tabs">
+    <button data-tab="add" class="on">حلقة جديدة</button>
+    <button data-tab="edit">تعديل حلقة</button>
+    <button data-tab="files">ملفات الموقع</button>
+  </div>
+
+  <div class="pane on" id="pane-add">
+    <h2>أضف حلقة جديدة</h2>
+    <p class="hint">اختار اليوم والسورة والآيات، وحط لينك الريل. الحلقة هتظهر في الموقع ولازم تتحفظ في نفس اللحظة.</p>
+    <div class="row">
+      <div><label for="day">رقم اليوم</label><input id="day" type="number" inputmode="numeric" min="1" step="1"></div>
+      <div><label for="surah">السورة</label><select id="surah"></select></div>
+    </div>
+    <div class="row">
+      <div><label for="from">من آية</label><input id="from" type="number" inputmode="numeric" min="1" step="1"></div>
+      <div><label for="to">لآية</label><input id="to" type="number" inputmode="numeric" min="1" step="1"></div>
+    </div>
+    <label for="url">لينك الريل</label>
+    <input id="url" type="url" inputmode="url" placeholder="https://www.instagram.com/reel/..." dir="ltr" style="text-align:left">
+    <div class="small" id="rangePreview" style="margin-top:10px"></div>
+    <button id="addBtn">أضف الحلقة للموقع</button>
+    <div class="status" id="addMsg"></div>
+  </div>
+  <div class="pane" id="pane-edit">
+    <h2>عدّل حلقة موجودة</h2>
+    <p class="hint">غيّر لينك الريل بتاع أي يوم (لو الريل اتغير أو اتمسح ونزلت واحد جديد).</p>
+    <div class="row">
+      <div><label for="edDay">رقم اليوم</label><input id="edDay" type="number" inputmode="numeric" min="1" step="1"></div>
+      <div><label for="edUrl">اللينك الجديد</label><input id="edUrl" type="url" inputmode="url" placeholder="https://..." dir="ltr" style="text-align:left"></div>
+    </div>
+    <button id="editBtn">احفظ اللينك</button>
+    <div class="status" id="editMsg"></div>
+    <div style="margin-top:22px;border-top:1px solid #2b2a22;padding-top:8px">
+      <h2 style="font-size:15px">امسح آخر حلقة</h2>
+      <p class="hint">بتمسح آخر يوم في الموقع (الكارت والآيات). مفيدة لو أضفت حلقة بالغلط.</p>
+      <button class="danger" id="delBtn">امسح آخر حلقة</button>
+      <div class="status" id="delMsg"></div>
+    </div>
+  </div>
+
+  <div class="pane" id="pane-files">
+    <h2>عدّل أي حاجة في الموقع</h2>
+    <p class="hint">تعديل مباشر لأي ملف من ملفات الموقع. خد بالك: التعديل هنا بيمسح/يغيّر أي حاجة في الملف، فخليك حريص.</p>
+    <label for="filePath">اسم الملف</label>
+    <input id="filePath" list="fileList" value="index.html" dir="ltr" style="text-align:left">
+    <datalist id="fileList">
+      <option value="index.html"></option>
+      <option value="complaint.html"></option>
+      <option value="sitemap.xml"></option>
+      <option value="days.json"></option>
+      <option value="template.html"></option>
+      <option value="build.py"></option>
+      <option value="m-aa66ed4dd029/index.html"></option>
+      <option value="m-67dacab78b59/index.html"></option>
+    </datalist>
+    <button class="ghost" id="loadFile">افتح الملف</button>
+    <textarea id="fileBody" spellcheck="false" placeholder="افتح الملف الأول..."></textarea>
+    <button id="saveFile">احفظ التعديل في الموقع</button>
+    <div class="status" id="fileMsg"></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>روابط سريعة</h2>
+  <p class="hint" style="margin-bottom:0">
+    <a href="./" target="_blank" rel="noopener">افتح الموقع</a> ·
+    <a href="https://github.com/yourdailyquran-eg/yourdailyquran-eg.github.io/commits/main" target="_blank" rel="noopener">سجل التعديلات</a>
+  </p>
+  <p class="small" style="margin-top:10px">بعد أي حفظ، الموقع بياخد من ٣٠ ثانية لدقيقة لحد ما يتحدّث. لو مظهرش التغيير فورًا، استنى شوية واعمل تحديث للصفحة.</p>
+</div>
+</main>
+<script>
+(function(){
+"use strict";
+var OWNER="yourdailyquran-eg", REPO="yourdailyquran-eg.github.io", BRANCH="main";
+var API="https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/";
+var TK="ydq_admin_token";
+var $=function(id){return document.getElementById(id)};
+var AR="٠١٢٣٤٥٦٧٨٩";
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]})}
+function tok(){return localStorage.getItem(TK)||""}
+function msg(el,kind,text){el.className="status show "+kind;el.textContent=text}
+function hide(el){el.className="status"}
+function b64d(s){var b=atob(String(s).replace(/\s/g,""));var u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new TextDecoder("utf-8").decode(u)}
+function b64e(s){var u=new TextEncoder().encode(s),out="",CH=0x8000;for(var i=0;i<u.length;i+=CH)out+=String.fromCharCode.apply(null,u.subarray(i,i+CH));return btoa(out)}
+function api(path,opt){
+  opt=opt||{};
+  var h={"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};
+  if(tok())h["Authorization"]="Bearer "+tok();
+  if(opt.body)h["Content-Type"]="application/json";
+  return fetch(API+path+(opt.query||""),{method:opt.method||"GET",headers:h,body:opt.body?JSON.stringify(opt.body):undefined,cache:"no-store"})
+    .then(function(r){return r.text().then(function(t){
+      var j=null;try{j=JSON.parse(t)}catch(e){}
+      if(!r.ok){var m=(j&&j.message)||t||("خطأ "+r.status);var e2=new Error(m);e2.status=r.status;throw e2}
+      return j;
+    })});
+}
+function getFile(path){
+  return api(path,{query:"?ref="+BRANCH+"&t="+Date.now()}).then(function(j){
+    if(Array.isArray(j))throw new Error("ده فولدر مش ملف: "+path);
+    if(!j.content&&j.size>1000000)throw new Error("الملف كبير جدًا للتعديل من هنا");
+    return {text:b64d(j.content||""),sha:j.sha};
+  });
+}
+function putFile(path,text,sha,message){
+  return api(path,{method:"PUT",body:{message:message,content:b64e(text),branch:BRANCH,sha:sha}});
+}
+function bumpVersion(html){
+  return html.replace(/(<meta name="ydq-v" content=")(\d+)(")/,function(m,a,n,b){return a+(parseInt(n,10)+1)+b});
+}
+function daysIn(html){
+  var out=[],re=/<li id="day-(\d+)"/g,m;
+  while((m=re.exec(html)))out.push(parseInt(m[1],10));
+  return out.sort(function(a,b){return a-b});
+}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+
+/* ---------- token / auth ---------- */
+var authMsg=$("authMsg");
+function refreshAuth(){
+  var has=!!tok();
+  $("authForm").style.display=has?"none":"block";
+  $("authOk").style.display=has?"block":"none";
+  $("authHint").textContent=has?"المفتاح متحفظ على الجهاز ده. جاهز للاستخدام.":"لسه محتاج تحط مفتاح التعديل مرة واحدة بس على الموبايل ده.";
+  var s=$("authStatus");
+  s.innerHTML=has?'<span class="pill on">متصل</span> <span class="small">المفتاح بينتهي بـ '+tok().slice(-4)+'</span>':'<span class="pill off">مش متصل</span>';
+}
+$("saveToken").onclick=function(){
+  var v=($("token").value||"").trim();
+  if(!v){msg(authMsg,"err","الصق المفتاح الأول.");return}
+  localStorage.setItem(TK,v);
+  $("token").value="";
+  refreshAuth();
+  msg(authMsg,"work","بيتأكد من المفتاح...");
+  api("",{}).then(function(){
+    msg(authMsg,"ok","تمام، الاتصال شغال والمفتاح متحفظ.");
+  }).catch(function(e){
+    msg(authMsg,"err","المفتاح مش مظبوط: "+e.message);
+  });
+};
+$("forgetToken").onclick=function(){
+  if(!confirm("تمسح المفتاح من الجهاز ده؟ هتحتاج تلصقه تاني."))return;
+  localStorage.removeItem(TK);refreshAuth();msg(authMsg,"ok","اتمسح من الجهاز.");
+};
+$("testConn").onclick=function(){
+  msg(authMsg,"work","بيتأكد...");
+  api("",{}).then(function(){msg(authMsg,"ok","الاتصال شغال، والمفتاح شغال.")})
+   .catch(function(e){msg(authMsg,"err","فيه مشكلة: "+e.message)});
+};
+
+/* ---------- tabs ---------- */
+Array.prototype.forEach.call(document.querySelectorAll(".tabs button"),function(b){
+  b.onclick=function(){
+    Array.prototype.forEach.call(document.querySelectorAll(".tabs button"),function(x){x.className=""});
+    b.className="on";
+    Array.prototype.forEach.call(document.querySelectorAll(".pane"),function(p){p.className="pane"});
+    $("pane-"+b.getAttribute("data-tab")).className="pane on";
+    if(b.getAttribute("data-tab")==="edit")loadDays();
+  };
+});
+
+/* ---------- surahs ---------- */
+var SURAHS=
+{"n": ["الفاتحة", "البقرة", "ال عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبإ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الإنسان", "المرسلات", "النبإ", "النازعات", "عبس", "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"], "c": [7, 286, 200, 176, 120, 165, 206, 75, 129, 109, 123, 111, 43, 52, 99, 128, 111, 110, 98, 135, 112, 78, 118, 64, 77, 227, 93, 88, 69, 60, 34, 30, 73, 54, 45, 83, 182, 88, 75, 85, 54, 53, 89, 59, 37, 35, 38, 29, 18, 45, 60, 49, 62, 55, 78, 96, 29, 22, 24, 13, 14, 11, 11, 18, 12, 12, 30, 52, 52, 44, 28, 28, 20, 56, 40, 31, 50, 40, 46, 42, 29, 19, 36, 25, 22, 17, 19, 26, 30, 20, 15, 21, 11, 8, 8, 19, 5, 8, 8, 11, 11, 8, 3, 9, 5, 4, 7, 3, 6, 3, 5, 4, 5, 6]};
+
+var addMsg=$("addMsg"),editMsg=$("editMsg"),delMsg=$("delMsg"),fileMsg=$("fileMsg");
+function fillSurahs(){
+  var s=$("surah");s.innerHTML="";
+  SURAHS.n.forEach(function(name,i){
+    var o=document.createElement("option");
+    o.value=String(i);o.textContent=(i+1)+". "+name+" ("+SURAHS.c[i]+" آية)";
+    s.appendChild(o);
+  });
+  s.selectedIndex=1;
+}
+function rangeLabel(){
+  var i=$("surah").selectedIndex; if(i<0)i=0;
+  var f=parseInt($("from").value,10),t=parseInt($("to").value,10);
+  var name=SURAHS.n[i];
+  if(!f)return "";
+  if(!t||t===f)return name+" "+ar(f);
+  return name+" "+ar(f)+" - "+ar(t);
+}
+function updatePreview(){
+  var r=rangeLabel();
+  $("rangePreview").textContent=r?("هيظهر في الموقع كده: "+r):"";
+}
+["surah","from","to"].forEach(function(id){$(id).addEventListener("input",updatePreview);$(id).addEventListener("change",updatePreview)});
+
+function cardHtml(day,range,url){
+  return '<li id="day-'+day+'" class="item live"><div class="num">'+ar(day)+'</div><div class="info"><div class="day">اليوم '+ar(day)+' <span class="tag live">متاح الآن</span></div><div class="rng">'+esc(range)+'</div></div><div class="acts"><a class="btn" href="'+esc(url)+'" target="_blank" rel="noopener">شوف الريل</a><button class="btn rec" data-rec="'+day+'">سمّع الورد</button></div></li>';
+}
+function verseEntry(day,range,ayahs){
+  var vs=ayahs.map(function(a){
+    var w=a.text.split(" ").filter(Boolean).map(function(x){return [x,x]});
+    return '{"n": "'+ar(a.n)+'", "w": '+JSON.stringify(w)+'}';
+  }).join(", ");
+  return '"'+day+'": {"ar": "'+ar(day)+'", "range": '+JSON.stringify(range)+', "verses": ['+vs+']}';
+}
+function loadQuran(){
+  if(window.__q)return Promise.resolve(window.__q);
+  return fetch("1-quran.json?v="+Date.now()).then(function(r){return r.json()}).then(function(j){window.__q=j;return j});
+}
+function addEpisode(){
+  hide(addMsg);
+  var day=parseInt($("day").value,10);
+  var si=$("surah").selectedIndex;
+  var f=parseInt($("from").value,10), t=parseInt($("to").value,10)||f;
+  var url=($("url").value||"").trim();
+  if(!day||day<1)return msg(addMsg,"err","اكتب رقم اليوم.");
+  if(!f||f<1)return msg(addMsg,"err","اكتب رقم الآية الأول.");
+  if(t<f)return msg(addMsg,"err","آخر آية لازم تكون بعد أول آية.");
+  if(si<0)return msg(addMsg,"err","اختار السورة.");
+  if(!/^https?:\/\//i.test(url))return msg(addMsg,"err","لينك الريل لازم يبدأ بـ https://");
+  if(SURAHS.c[si]&&t>SURAHS.c[si])return msg(addMsg,"err","سورة "+SURAHS.n[si]+" فيها "+SURAHS.c[si]+" آية بس.");
+  var btn=$("addBtn");btn.disabled=true;
+  msg(addMsg,"work","بيقرأ الموقع...");
+  var range=rangeLabel(), idx;
+  getFile("index.html").then(function(fi){
+    idx=fi;
+    var have=daysIn(fi.text);
+    if(have.indexOf(day)>=0)throw new Error("اليوم "+day+" موجود بالفعل في الموقع.");
+    msg(addMsg,"work","بينزّل نص القرآن...");
+    return loadQuran().then(function(q){
+      var ay=q[si][1].slice(f-1,t).map(function(txt,k){return {n:f+k,text:txt}});
+      if(!ay.length)throw new Error("مفيش آيات في المدى ده.");
+      var html=fi.text;
+      var anchor="\n\n\n</ol>";
+      if(html.indexOf(anchor)<0)throw new Error("مالقيتش مكان الكروت في الصفحة. ابعتلي.");
+      html=html.replace(anchor,cardHtml(day,range,url)+anchor);
+      var va="}};<\/script>", vi=html.lastIndexOf(va);
+      if(vi<0)throw new Error("مالقيتش مكان بيانات الآيات. ابعتلي.");
+      html=html.slice(0,vi+1)+", "+verseEntry(day,range,ay)+html.slice(vi+1);
+      html=bumpVersion(html);
+      msg(addMsg,"work","بيحفظ على الموقع...");
+      return putFile("index.html",html,fi.sha,"إضافة اليوم "+day+" ("+range+") من لوحة التحكم");
+    });
+  }).then(function(){
+    msg(addMsg,"ok","تمت الإضافة ✅ اليوم "+day+" ("+range+"). الموقع هيتحدّث خلال ٣٠–٦٠ ثانية.\nهتلاقي الكارت في: "+location.origin+"/");
+    $("url").value="";$("day").value=String(day+1);$("from").value=String(t+1);$("to").value=String(t+1);updatePreview();
+    btn.disabled=false;
+  }).catch(function(e){
+    msg(addMsg,"err","ماحصلش حفظ: "+e.message);
+    btn.disabled=false;
+  });
+}
+$("addBtn").onclick=addEpisode;
+
+function loadDays(){
+  getFile("index.html").then(function(fi){
+    var d=daysIn(fi.text);
+    if(d.length){$("edDay").value=String(d[d.length-1]);}
+  }).catch(function(){});
+}
+function editLink(){
+  hide(editMsg);
+  var day=parseInt($("edDay").value,10), url=($("edUrl").value||"").trim();
+  if(!day)return msg(editMsg,"err","اكتب رقم اليوم.");
+  if(!/^https?:\/\//i.test(url))return msg(editMsg,"err","لينك الريل لازم يبدأ بـ https://");
+  var btn=$("editBtn");btn.disabled=true;
+  msg(editMsg,"work","بيحفظ...");
+  getFile("index.html").then(function(fi){
+    var html=fi.text, s=html.indexOf('<li id="day-'+day+'"');
+    if(s<0)throw new Error("مفيش يوم "+day+" في الموقع.");
+    var e=html.indexOf("</li>",s); if(e<0)throw new Error("مشكلة في الصفحة.");
+    var block=html.slice(s,e), nb=block.replace(/href="[^"]*"/, 'href="'+url+'"');
+    if(nb===block)throw new Error("مالقيتش لينك في اليوم ده.");
+    html=html.slice(0,s)+nb+html.slice(e);
+    html=bumpVersion(html);
+    return putFile("index.html",html,fi.sha,"تعديل لينك اليوم "+day+" من لوحة التحكم");
+  }).then(function(){
+    msg(editMsg,"ok","تم ✅ اتغيّر لينك اليوم "+day+".");
+    $("edUrl").value="";btn.disabled=false;
+  }).catch(function(e){msg(editMsg,"err","ماحصلش: "+e.message);btn.disabled=false});
+}
+$("editBtn").onclick=editLink;
+
+function removeVerse(html,day){
+  var key='"'+day+'": {', i=html.indexOf(key);
+  if(i<0)return html;
+  var st=html.indexOf("{",i), depth=0, j=st, inStr=false, escd=false;
+  for(;j<html.length;j++){
+    var c=html.charAt(j);
+    if(inStr){ if(escd){escd=false} else if(c==="\\"){escd=true} else if(c==='"'){inStr=false} continue }
+    if(c==='"'){inStr=true;continue}
+    if(c==="{")depth++;
+    else if(c==="}"){depth--; if(depth===0){j++;break}}
+  }
+  var start=i;
+  if(html.slice(i-2,i)===", ")start=i-2; else if(html.charAt(i-1)===",")start=i-1;
+  var end=j;
+  if(html.slice(end,end+2)===", ")end+=2;
+  return html.slice(0,start)+html.slice(end);
+}
+function deleteLast(){
+  hide(delMsg);
+  var btn=$("delBtn");btn.disabled=true;
+  getFile("index.html").then(function(fi){
+    var d=daysIn(fi.text);
+    if(!d.length)throw new Error("مفيش حلقات.");
+    var day=d[d.length-1];
+    if(!confirm("هتمسح اليوم "+day+" من الموقع. متأكد؟")){btn.disabled=false;throw new Error("__cancel")}
+    msg(delMsg,"work","بيمسح اليوم "+day+"...");
+    var html=fi.text, s=html.indexOf('<li id="day-'+day+'"');
+    var e=html.indexOf("</li>",s)+5;
+    html=html.slice(0,s)+html.slice(e);
+    html=removeVerse(html,day);
+    html=bumpVersion(html);
+    return putFile("index.html",html,fi.sha,"مسح اليوم "+day+" من لوحة التحكم").then(function(){return day});
+  }).then(function(day){
+    msg(delMsg,"ok","اتمسح ✅ اليوم "+day+" رجع من الموقع.");
+    btn.disabled=false;loadDays();
+  }).catch(function(e){
+    if(e.message!=="__cancel")msg(delMsg,"err","ماحصلش: "+e.message);
+    btn.disabled=false;
+  });
+}
+$("delBtn").onclick=deleteLast;
+
+$("loadFile").onclick=function(){
+  hide(fileMsg);
+  var p=($("filePath").value||"").trim();
+  if(!p)return msg(fileMsg,"err","اكتب اسم الملف.");
+  msg(fileMsg,"work","بيفتح...");
+  getFile(p).then(function(fi){
+    $("fileBody").value=fi.text;
+    msg(fileMsg,"ok","اتفتح ("+fi.text.length+" حرف). عدّل براحتك وبعدين احفظ.");
+  }).catch(function(e){msg(fileMsg,"err","مش قادر أفتحه: "+e.message)});
+};
+$("saveFile").onclick=function(){
+  hide(fileMsg);
+  var p=($("filePath").value||"").trim(), body=$("fileBody").value;
+  if(!p)return msg(fileMsg,"err","اكتب اسم الملف.");
+  if(!body)return msg(fileMsg,"err","الملف فاضي. افتحه الأول.");
+  if(!confirm("هتحفظ تعديلك في "+p+" على الموقع. متأكد؟"))return;
+  msg(fileMsg,"work","بيحفظ...");
+  getFile(p).then(function(fi){
+    return putFile(p,body,fi.sha,"تعديل "+p+" من لوحة التحكم");
+  }).then(function(){msg(fileMsg,"ok","اتحفظ ✅ "+p+" هيتحدّث خلال دقيقة.")})
+   .catch(function(e){msg(fileMsg,"err","ماحصلش: "+e.message)});
+};
+
+refreshAuth();fillSurahs();updatePreview();
+if(tok()){getFile("index.html").then(function(fi){var d=daysIn(fi.text);if(d.length){$("day").value=String(d[d.length-1]+1);$("edDay").value=String(d[d.length-1])}}).catch(function(){})}
+})();
+</script>
+</body></html>
